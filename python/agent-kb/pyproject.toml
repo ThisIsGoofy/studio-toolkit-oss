@@ -7,7 +7,7 @@ name = "tig-kb"
 version = "0.0.0"
 description = "Knowledge-base tools for agent teams: lint, pointer-block install, discovery doctor, retrieval bench (private, pre-release)"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 dependencies = []
 
 [project.scripts]

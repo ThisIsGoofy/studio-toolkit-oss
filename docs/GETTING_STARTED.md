@@ -19,7 +19,7 @@ lune 0.10.5
 
 | Need | Minimum | Used by |
 |---|---|---|
-| Python | 3.10 (3.12 tested) | everything |
+| Python | 3.12 (3.12 and 3.13 tested) | everything |
 | numpy | already installed (2.5.5 tested) | media, asset, tweentrace, motion `conform` |
 | ffmpeg and ffprobe | 9.0.2 tested (6 or newer INFERRED) | Media Core, Video MCP |
 | Lune | 0.10.x | Roblox Inspector, CameraLease and TweenTrace offline tests |

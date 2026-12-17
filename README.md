@@ -60,7 +60,7 @@ above remains the result of record ([details](docs/measurements/tweentrace-timin
 
 ## Quick install
 
-You need **Python 3.10 or newer with numpy already installed**; ffmpeg and ffprobe for media tools;
+You need **Python 3.12 or newer with numpy already installed**; ffmpeg and ffprobe for media tools;
 Lune 0.10.x for the Roblox file tools; bash (Git Bash on Windows) for the skills. Nothing is bundled.
 
 **A. Run from source, no install.** `tig.py` uses only the standard library and runs every Python

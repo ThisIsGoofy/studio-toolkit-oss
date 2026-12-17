@@ -15,7 +15,7 @@ Measure **when** things happen in a video, exactly, from a screen recording or g
 - report damage honestly.
 
 ## 2. Dependencies
-- Python ≥ 3.10, numpy, plus the external `ffmpeg` and `ffprobe` binaries, found with `_contracts.find_tool`.
+- Python ≥ 3.12, numpy, plus the external `ffmpeg` and `ffprobe` binaries, found with `_contracts.find_tool`.
 - No OpenCV, Pillow or other packages.
 - Decoding must go through ffmpeg/ffprobe subprocesses, with arguments passed as a list (never `shell=True`).
 

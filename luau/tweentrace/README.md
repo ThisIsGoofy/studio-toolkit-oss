@@ -35,7 +35,7 @@ Spec: `specs/tweentrace-feasibility.md`. Status: an internal stream report (not 
 ## Install
 
 - **Lune 0.10.5** (external binary, dev only, MPL-2.0; install with rokit or aftman). Not bundled.
-- **Python ≥ 3.10 with numpy**; pytest for tests. `pip install -e analyzer[dev]` or run from `analyzer/` with `python -m tweentrace_analyzer`.
+- **Python ≥ 3.12 with numpy**; pytest for tests. `pip install -e analyzer[dev]` or run from `analyzer/` with `python -m tweentrace_analyzer`.
 
 ## Usage
 

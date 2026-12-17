@@ -6,7 +6,7 @@ There are two different ways to run the tools. They are **not** the same thing:
 |---|---|---|
 | What you run | `python tig.py <tool> ...` from the checkout | `tig-media`, `tig-evidence`, `tig-kb`, `tig-motion`, `tig-asset`, `tig-tweentrace`, `video-mcp` |
 | Network | none, if the prerequisites below are already on the machine | **needed** (the build backend, setuptools >= 78.1.1, and numpy are downloaded unless already cached) |
-| Dependency-free? | **No.** It installs nothing, but it needs Python >= 3.10, numpy (for media, asset, tweentrace and motion `conform`), and ffmpeg/ffprobe or Lune for the tools that use them, **already present** | No: it downloads what is missing |
+| Dependency-free? | **No.** It installs nothing, but it needs Python >= 3.12, numpy (for media, asset, tweentrace and motion `conform`), and ffmpeg/ffprobe or Lune for the tools that use them, **already present** | No: it downloads what is missing |
 | Checked | 2026-12-16, fresh clone, Windows 11: all 7 launcher targets `--help` exit 0; a missing input exits 2 | 2026-12-16, fresh clone and fresh venv (uv 0.13.7, Python 3.12.16), Windows 11: install exit 0, console scripts created, real commands on real inputs, uninstall removed every script |
 
 **Offline installation is not supported.** Without network access, `pip install` cannot fetch the
@@ -19,7 +19,7 @@ steps and are **untested**.
 
 | Need | For | How to check |
 |---|---|---|
-| Python >= 3.10 (3.12.16 tested) | every Python tool | `python --version` (Windows) / `python3 --version` |
+| Python >= 3.12 (3.12.16 tested) | every Python tool | `python --version` (Windows) / `python3 --version` |
 | numpy (2.5.5 tested) | media, asset, tweentrace, motion `conform`, video-mcp's media child | `python -c "import numpy; print(numpy.__version__)"` |
 | ffmpeg + ffprobe (9.0.2 tested; not bundled) | media, video-mcp, media demos | `ffmpeg -version` |
 | Lune 0.10.5 (not bundled) | Roblox Inspector, Luau tests, place builders | `lune --version` |
@@ -37,7 +37,7 @@ Windows PowerShell:
 ```powershell
 git clone <repository-url> studio-toolkit
 cd studio-toolkit
-python --version                                  # 3.10 or newer
+python --version                                  # 3.12 or newer
 python -c "import numpy"                          # must succeed for media/asset/tweentrace
 $env:TIG_FFMPEG  = "C:\tools\ffmpeg\bin\ffmpeg.exe"     # only if not on PATH
 $env:TIG_FFPROBE = "C:\tools\ffmpeg\bin\ffprobe.exe"

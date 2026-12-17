@@ -7,7 +7,7 @@ name = "tig-video-mcp"            # provisional name
 version = "0.0.0"
 description = "MCP server (stdio, JSON-RPC 2.0) giving agents deterministic, structured facts about video (private, pre-release)."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 # Standard library only. media-core is used through its CLI (`python -m media_core ... --json`) as a
 # subprocess, never imported; it must be installed or located with --media-core-path.
 dependencies = []

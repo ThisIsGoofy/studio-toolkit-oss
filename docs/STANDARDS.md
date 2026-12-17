@@ -10,7 +10,7 @@
 - **External binaries** (ffmpeg, ffprobe, Lune) are located at run time and never bundled.
 
 ## Code
-- Python ≥ 3.10, type hints on public functions, no global state, no network access.
+- Python ≥ 3.12, type hints on public functions, no global state, no network access.
 - Every CLI follows `docs/contracts/CONTRACTS.md`: exit codes, JSON envelope, UTF-8 output, `--help` without dependencies.
 - **Never hard-code expected test outputs inside an implementation.**
 - **Never weaken a test to make it pass.** If a requirement is wrong, change the spec in a reviewed commit, with the reason.

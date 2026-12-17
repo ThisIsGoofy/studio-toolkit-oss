@@ -1,6 +1,6 @@
 # tig-kb (agent_kb): knowledge-base tools for agent teams
 
-Private, pre-release (v0, provisional names). Standard library only, Python 3.10 or newer.
+Private, pre-release (v0, provisional names). Standard library only, Python 3.12 or newer.
 Spec: `specs/knowledge-tools.md`. Contracts: `docs/contracts/CONTRACTS.md`.
 
 It makes a folder of Markdown notes **findable by fresh agent sessions** and keeps it **honest about

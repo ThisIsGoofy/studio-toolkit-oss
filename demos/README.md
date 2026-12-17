@@ -8,7 +8,7 @@ The packages are used only through their public CLIs (`python -m media_core`, `p
 `python -m agent_kb`) and video-mcp's MCP stdio interface; the demos put the package sources on `PYTHONPATH`
 themselves.
 
-Requirements: Python 3.10+ with numpy; ffmpeg and ffprobe for the media demos (`TIG_FFMPEG` / `TIG_FFPROBE`,
+Requirements: Python 3.12+ with numpy; ffmpeg and ffprobe for the media demos (`TIG_FFMPEG` / `TIG_FFPROBE`,
 else `PATH`).
 
 ## Media, evidence and knowledge demos

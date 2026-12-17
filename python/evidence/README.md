@@ -19,7 +19,7 @@ record proves: `docs/evidence.md`. Schema: `schemas/evidence-record.v0.schema.js
 
 ## Install
 
-Python >= 3.10, no third-party runtime dependencies. From this folder: `python -m pip install -e .`
+Python >= 3.12, no third-party runtime dependencies. From this folder: `python -m pip install -e .`
 (gives the `tig-evidence` command), or run without installing: `PYTHONPATH=src python -m evidence_core`,
 or from the repository root: `python tig.py evidence ...` (no PYTHONPATH either).
 git is optional; it is found through `--git`, then `TIG_GIT`, then `PATH`.

@@ -12,7 +12,7 @@ export TIG_FFMPEG=/path/to/ffmpeg TIG_FFPROBE=/path/to/ffprobe TIG_LUNE=/path/to
 
 - [ ] `git clone --branch <rc-branch> <private-repo> rc && cd rc && git status --porcelain --ignored`
       prints nothing.
-- [ ] `python --version` (>= 3.10), `python -c "import numpy, pytest"`, `"$TIG_LUNE" --version`
+- [ ] `python --version` (>= 3.12), `python -c "import numpy, pytest"`, `"$TIG_LUNE" --version`
       (0.10.x), `"$TIG_FFMPEG" -version`.
 
 ## 2. Test suites (none may fail; record the counts in the release notes)

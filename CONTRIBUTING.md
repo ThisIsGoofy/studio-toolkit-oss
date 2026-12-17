@@ -7,7 +7,7 @@ below are the ones the current contributors (people and agents) follow.
 
 ## Development set-up
 
-1. Python >= 3.10 (3.12 is what we test), in a virtual environment, with numpy and pytest:
+1. Python >= 3.12 (3.12 is what we test), in a virtual environment, with numpy and pytest:
    `python -m pip install numpy pytest`. Nothing else is needed to run the tests from source:
    each package's `pyproject.toml` puts `src/` on the test path.
 2. ffmpeg and ffprobe (9.x tested) on `PATH` or named by `TIG_FFMPEG` / `TIG_FFPROBE`.

@@ -15,7 +15,7 @@ Tools used (public interfaces only): media-core `scan`, `motion-events` (flash l
 sections), `true-peak`, `sheet`; video-mcp over MCP stdio for `scenes`, `black_frames`, `frozen_frames`.
 
 ## Command
-From the repository root, with Python 3.10+ and numpy, and ffmpeg/ffprobe on `PATH` or in `TIG_FFMPEG` / `TIG_FFPROBE`:
+From the repository root, with Python 3.12+ and numpy, and ffmpeg/ffprobe on `PATH` or in `TIG_FFMPEG` / `TIG_FFPROBE`:
 
 ```
 python demos/media/video-audio-analysis/run.py                   # exit 0 = all checks pass

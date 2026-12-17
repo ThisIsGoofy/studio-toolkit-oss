@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "tig-media-core"            # provisional name
 version = "0.0.0"
 description = "Deterministic media timing and QC measurements (PTS-exact video events, audio onsets, loudness, A/V offset)."
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 dependencies = ["numpy>=1.24"]     # ffmpeg/ffprobe are external binaries found at run time
 # Licence: MIT (LICENSE at the repository root).
 

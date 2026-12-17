@@ -71,7 +71,7 @@ texture page states both 4096 and 1024, and only an import will settle which app
 
 ## Compatibility
 
-Python >= 3.10 with numpy; tested 3.12.16 / numpy 2.5.5 on Windows 11. See
+Python >= 3.12 with numpy; tested 3.12.16 / numpy 2.5.5 on Windows 11. See
 [`docs/release/COMPATIBILITY.md`](../release/COMPATIBILITY.md).
 
 ## Security boundaries

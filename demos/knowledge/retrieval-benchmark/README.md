@@ -15,7 +15,7 @@ The report (`out/index.html`) shows:
   SHA-256 at every step, the diff after install and hex dumps before and after.
 
 ## Command
-From the repository root (Python 3.10+, no ffmpeg needed):
+From the repository root (Python 3.12+, no ffmpeg needed):
 
 ```
 python demos/knowledge/retrieval-benchmark/run.py    # exit 0 = all checks pass

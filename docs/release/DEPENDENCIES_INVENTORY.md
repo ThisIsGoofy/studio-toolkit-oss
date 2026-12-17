@@ -9,7 +9,7 @@ code is copied into this repository, and no binary ships with it.
 
 | Dependency | Version tested | Required by | Kind | Licence |
 |---|---|---|---|---|
-| Python | 3.12.16 (`>= 3.10` declared) | every Python package | runtime | PSF License (Python Software Foundation License Version 2) |
+| Python | 3.12.16 (`>= 3.12` declared) | every Python package | runtime | PSF License (Python Software Foundation License Version 2) |
 | numpy | 2.5.5 | media-core, asset-readiness, tweentrace analyzer (and so motion-specs `conform`, video-mcp's media child) | required runtime | BSD-3-Clause; its metadata also lists bundled-component licences: 0BSD, MIT, Zlib, CC0-1.0 |
 | setuptools | `>= 78.1.1` (floor raised for the path-traversal fix CVE-2025-47273) | every `pyproject.toml` (build backend) | build only, fetched by pip/uv | MIT |
 | scipy | not installed | media-core audio (optional accelerator; results must match without it) | optional | BSD-3-Clause |

@@ -73,7 +73,7 @@ with a TweenService adapter (other libraries plug in through the adapter interfa
 
 ## Compatibility
 
-Python >= 3.10 (validate/compile/diff: standard library; conform: numpy via the TweenTrace
+Python >= 3.12 (validate/compile/diff: standard library; conform: numpy via the TweenTrace
 analyzer); tested 3.12.16. Luau tests on Lune 0.10.5. Studio 0.751 desktop on Windows 11. See
 [`docs/release/COMPATIBILITY.md`](../release/COMPATIBILITY.md).
 

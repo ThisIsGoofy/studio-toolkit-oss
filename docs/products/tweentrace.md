@@ -125,7 +125,7 @@ every rendered frame in each tween window and writes the report and an evidence 
 
 ## Compatibility
 
-Lune 0.10.5 (offline tests and place builder), Python >= 3.10 with numpy (analyzer; tested
+Lune 0.10.5 (offline tests and place builder), Python >= 3.12 with numpy (analyzer; tested
 3.12.16), Roblox Studio 0.751 on Windows 11 (desktop pass only). `launch.sh` (macOS) is tested in
 dry-run mode only. See [`docs/release/COMPATIBILITY.md`](../release/COMPATIBILITY.md).
 

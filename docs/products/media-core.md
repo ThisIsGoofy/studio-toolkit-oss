@@ -72,7 +72,7 @@ K-weighting, gating and an oversampling true-peak interpolator). ffmpeg receives
 
 ## Compatibility
 
-Python >= 3.10 declared, 3.12.16 tested; numpy 2.5.5 tested; ffmpeg/ffprobe 9.0.2 "essentials"
+Python >= 3.12 declared, 3.12.16 tested; numpy 2.5.5 tested; ffmpeg/ffprobe 9.0.2 "essentials"
 Windows build tested. Windows 11 only. See [`docs/release/COMPATIBILITY.md`](../release/COMPATIBILITY.md).
 
 ## Security boundaries

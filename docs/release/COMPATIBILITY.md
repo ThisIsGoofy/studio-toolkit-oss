@@ -6,7 +6,7 @@ not run it. Everything else is untested.
 | Item | Tested | Declared / expected | Not tested |
 |---|---|---|---|
 | Operating system | Windows 11 (10.0.26300, x64), one machine | Windows, macOS, Linux (CI workflow written for all three) | macOS, Linux; the CI workflow has never run |
-| Python | 3.12.16 | `>= 3.10` in every `pyproject.toml` | 3.10, 3.11, 3.13 (CI matrix lists 3.10 and 3.13, not run) |
+| Python | 3.12.16 (local); 3.13 (GitHub Actions, Windows) | `>= 3.12` in every `pyproject.toml` | 3.10 and 3.11 are not supported: CI on 3.10 found 3.12-only syntax and a crash on exit |
 | numpy | 2.5.5 | `>= 1.24` (media-core, asset-readiness); unpinned (tweentrace analyzer) | numpy 1.x |
 | pytest | 9.2.0 | `>= 8` (test extras) | - |
 | setuptools (build only) | fetched by the real install test | `>= 78.1.1` | offline builds |

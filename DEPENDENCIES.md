@@ -4,7 +4,7 @@ Required runtime dependencies are kept to the minimum. Nothing is vendored or bu
 
 | Dependency | Used by | Required? | Licence | Why | Notes |
 |---|---|---|---|---|---|
-| Python ≥ 3.10 | all Python packages | required | PSF | runtime | Tested locally on 3.12.16 (Windows) |
+| Python ≥ 3.12 | all Python packages | required | PSF | runtime | Tested locally on 3.12.16 (Windows) |
 | numpy | media-core, asset-readiness, tweentrace analyzer | required | BSD-3-Clause | array maths, PNG and PCM buffers | Tested with 2.5.5 |
 | pytest | tests only | dev | MIT | test runner | Tested with 9.2.0 |
 | scipy | media-core audio | **optional accelerator** (not installed in the dev env) | BSD-3-Clause | faster IIR filtering | Results must match without it |

@@ -7,7 +7,7 @@ name = "tig-asset-readiness"        # provisional name
 version = "0.0.0"
 description = "Offline Roblox import-readiness checks for GLB/glTF, OBJ, FBX (header only), PNG and JPEG (private, pre-release)"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 dependencies = ["numpy>=1.24"]
 # Licence: MIT (LICENSE at the repository root).
 

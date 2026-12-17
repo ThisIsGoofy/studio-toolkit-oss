@@ -19,7 +19,7 @@ It also checks that `validate` accepts the honest record and that the receipt's 
 record's SHA-256 of `result.json`.
 
 ## Command
-From the repository root (Python 3.10+, no ffmpeg needed):
+From the repository root (Python 3.12+, no ffmpeg needed):
 
 ```
 python demos/evidence/agent-verification/run.py      # exit 0 = every scenario gave the expected verdict

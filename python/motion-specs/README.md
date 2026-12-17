@@ -13,7 +13,7 @@ recording. Spec: `specs/motion-specs.md`. Status: an internal stream report (not
 
 ## Install
 
-- Python >= 3.10, standard library only for `validate`, `compile` and `diff`.
+- Python >= 3.12, standard library only for `validate`, `compile` and `diff`.
 - `conform` uses the TweenTrace analyzer's public API (`luau/tweentrace/analyzer`, which needs
   numpy). It is found in this order: an installed `tweentrace_analyzer` package
   (`pip install -e luau/tweentrace/analyzer`); the folder named by `TIG_TWEENTRACE_ANALYZER`;

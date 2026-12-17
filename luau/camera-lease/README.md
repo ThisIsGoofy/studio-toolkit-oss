@@ -28,7 +28,7 @@ Spec: `specs/camera-lease.md` (v0). Status: an internal stream report (not publi
 
 ## Install / run
 
-- Lune 0.10.5 (external, dev only, not bundled). Python ≥ 3.10 (stdlib only), pytest for tests.
+- Lune 0.10.5 (external, dev only, not bundled). Python ≥ 3.12 (stdlib only), pytest for tests.
 
 From `luau/camera-lease/`:
 

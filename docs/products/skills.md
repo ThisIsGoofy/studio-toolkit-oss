@@ -56,7 +56,7 @@ SKILL.md's bash blocks line by line with placeholders filled (`TIG_BASH` names b
 
 ## Compatibility
 
-bash (Git Bash on Windows tested; macOS/Linux shells untested), Python >= 3.10, and whatever each
+bash (Git Bash on Windows tested; macOS/Linux shells untested), Python >= 3.12, and whatever each
 skill's tools need (numpy, ffmpeg/ffprobe, Lune). See
 [`docs/release/COMPATIBILITY.md`](../release/COMPATIBILITY.md).
 

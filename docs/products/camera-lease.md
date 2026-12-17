@@ -82,7 +82,7 @@ The kit's runner reads type, subject, FOV and CFrame back while held and on the 
 
 ## Compatibility
 
-Luau (Roblox client), Lune 0.10.5 for tests and the place builder, Python >= 3.10 standard library
+Luau (Roblox client), Lune 0.10.5 for tests and the place builder, Python >= 3.12 standard library
 for the parser. Desktop Studio 0.751 on Windows 11 only. See
 [`docs/release/COMPATIBILITY.md`](../release/COMPATIBILITY.md).
 

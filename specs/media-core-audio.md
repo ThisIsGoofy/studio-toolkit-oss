@@ -21,7 +21,7 @@ Measure sound timing and level for game SFX and captures:
 - the offset between a picture event and a sound onset.
 
 ## 2. Dependencies
-- Python ≥ 3.10 and numpy, with the WAV reader written on the standard library + numpy.
+- Python ≥ 3.12 and numpy, with the WAV reader written on the standard library + numpy.
 - **scipy is optional**, only as an accelerator. Every result must be identical within the stated tolerance without it, and the tests must run without scipy.
 - ffmpeg is needed only to decode audio from non-WAV containers (MP4, etc.), found with `_contracts.find_tool`.
 

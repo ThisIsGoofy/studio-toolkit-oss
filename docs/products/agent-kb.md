@@ -56,7 +56,7 @@ shims refused), `doctor.py`, `bench.py`, `cli.py`.
 
 ## Compatibility
 
-Python >= 3.10, standard library only; tested on 3.12.16, Windows 11. The POSIX process-group path
+Python >= 3.12, standard library only; tested on 3.12.16, Windows 11. The POSIX process-group path
 is untested (no macOS/Linux run). See [`docs/release/COMPATIBILITY.md`](../release/COMPATIBILITY.md).
 
 ## Security boundaries

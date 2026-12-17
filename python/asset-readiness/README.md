@@ -3,7 +3,7 @@
 Checks a 3D asset or texture **offline** against Roblox import requirements, before anyone imports
 it. Every rule says where it comes from and how sure we are (`REPORTED` from Roblox docs with URL
 and date, `VERIFIED` by our own import experiment, `INFERRED` our reasoning). v0 has no VERIFIED
-rules. Python >= 3.10, standard library + numpy. Names are provisional.
+rules. Python >= 3.12, standard library + numpy. Names are provisional.
 
 Spec: `specs/asset-readiness.md`. Contracts: `docs/contracts/CONTRACTS.md`. Output schema:
 `src/asset_readiness/asset-result.v0.schema.json` (`tig.asset-result/v0`). Rules:

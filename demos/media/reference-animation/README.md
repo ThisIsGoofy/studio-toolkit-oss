@@ -11,7 +11,7 @@ any of this; the report (`out/index.html`) shows the two contact sheets side by 
 chart: the drawn positions (ground truth), the measured motion intervals, and the measured start difference.
 
 ## Command
-From the repository root, with Python 3.10+ and numpy, and ffmpeg/ffprobe on `PATH` or in `TIG_FFMPEG` / `TIG_FFPROBE`:
+From the repository root, with Python 3.12+ and numpy, and ffmpeg/ffprobe on `PATH` or in `TIG_FFMPEG` / `TIG_FFPROBE`:
 
 ```
 python demos/media/reference-animation/run.py              # writes out/ (git-ignored), exit 0 = all checks pass

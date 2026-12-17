@@ -75,7 +75,7 @@ resolution from the child `PATH`, batch shims refused), `cli.py`.
 
 ## Compatibility
 
-Python >= 3.10, standard library only; tested on 3.12.16, Windows 11. git optional (SHA-1
+Python >= 3.12, standard library only; tested on 3.12.16, Windows 11. git optional (SHA-1
 repositories only). See [`docs/release/COMPATIBILITY.md`](../release/COMPATIBILITY.md).
 
 ## Security boundaries

@@ -62,7 +62,7 @@ parsing), `qc.py`, `describe.py` (plan / approve / run, loopback HTTP only), `pr
 
 ## Compatibility
 
-Python >= 3.10 (standard library; Media Core's child needs numpy); tested on 3.12.16, Windows 11,
+Python >= 3.12 (standard library; Media Core's child needs numpy); tested on 3.12.16, Windows 11,
 ffmpeg 9.0.2. See [`docs/release/COMPATIBILITY.md`](../release/COMPATIBILITY.md).
 
 ## Security boundaries

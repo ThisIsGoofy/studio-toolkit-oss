@@ -7,7 +7,7 @@ name = "tig-evidence"
 version = "0.0.0"
 description = "Evidence records: validation, tamper checks, build identity and independent re-measurement (private, pre-release)"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 dependencies = []
 
 [project.scripts]

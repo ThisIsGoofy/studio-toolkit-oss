@@ -3,7 +3,7 @@
 Deterministic timing and quality measurements for video and audio files: container and stream
 facts, frame-timing integrity, when a screen region starts and stops changing, frame grabs and
 contact sheets, BS.1770-4 loudness and true peak, audio onsets and the audio/video offset.
-Every time is the decoder's presentation timestamp (never `frame_index / fps`). Python >= 3.10,
+Every time is the decoder's presentation timestamp (never `frame_index / fps`). Python >= 3.12,
 numpy, and ffmpeg/ffprobe found at run time (never bundled). All names are provisional.
 
 Specs: `specs/media-core-video.md`, `specs/media-core-audio.md`. Contracts:
@@ -14,7 +14,7 @@ Specs: `specs/media-core-video.md`, `specs/media-core-audio.md`. Contracts:
 
 | Way | Command | Needs |
 |---|---|---|
-| No install, from the repository root | `python tig.py media <command> ...` | a Python >= 3.10 that already has numpy; ffmpeg/ffprobe |
+| No install, from the repository root | `python tig.py media <command> ...` | a Python >= 3.12 that already has numpy; ffmpeg/ffprobe |
 | Editable install | `python -m pip install -e python/media-core` (gives `tig-media`) | network access for the build backend (setuptools >= 78.1.1) and numpy, unless both are already cached |
 | From this folder, no install | `PYTHONPATH=src python -m media_core <command> ...` | as the first row |
 

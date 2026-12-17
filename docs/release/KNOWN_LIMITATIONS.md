@@ -147,7 +147,7 @@ here is production-ready.
 
 ## Python version differences
 
-- Asset Readiness: on Python 3.10 and 3.11 a glTF file whose JSON is nested close to 1,000 levels deep
+- Asset Readiness (unsupported Python 3.10 and 3.11 only): a glTF file whose JSON is nested close to 1,000 levels deep
   is rejected with `GLTF_JSON_DEPTH` ("JSON nesting too deep", exit 2), because the standard `json`
   decoder hits Python's recursion limit. Python 3.12 and later parse it and drop the deep values. Both
   are clean results; neither crashes.
@@ -156,3 +156,19 @@ here is production-ready.
   as complete.
 - Media Core: peak memory of `av-offset` on macOS grew by about 11 MB between a 1-minute and a
   10-minute file (CI); it does not grow with the length the way decoding the whole file would.
+
+## Linux and macOS (not supported yet)
+
+GitHub Actions ran the suites on Ubuntu (ffmpeg 8.0) and macOS (ffmpeg 9.1) on 2026-12-17. They are not
+supported in 0.1.0-beta; CI runs them only on manual dispatch, without failing the run. Failures seen:
+
+- **Video Analysis MCP** (Ubuntu, ffmpeg 8.0): `black_frames` and `frozen_frames` returned no segments on
+  clips that have them, and `qc` reported black as `not_measured`. Do not rely on these tools on Linux.
+- **Video Analysis MCP** (Ubuntu, macOS): the UNC-path refusal tests assume Windows path rules; on POSIX
+  a `\\host\share` string is an ordinary relative file name and is looked up locally.
+- **Evidence** (Ubuntu, macOS): five tests that emulate Windows program lookup (`PATH`/`PATHEXT`) fail on a
+  POSIX filesystem. Windows lookup on Windows is tested and passes.
+- **Agent KB** (macOS): `doctor` did not report one fake-agent case (`test_doctor_fake_agent_found_missed_error`).
+- **Skills** tests are slow on hosted runners (one media dry run exceeded 15 minutes on Windows; it is
+  excluded from CI and runs in the local clean-checkout suite).
+

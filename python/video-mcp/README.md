@@ -12,7 +12,7 @@ Model-based description is optional, **local only**, and behind a human approval
   and `2024-11-05`. A client asking for another version gets `2025-11-25`. The handshake-free
   `2026-07-28` revision is not implemented; its `server/discover` probe gets `-32601`, which the
   public spec defines as the signal to fall back to `initialize`.
-- Dependencies: Python ≥ 3.10 standard library. Measurements come from
+- Dependencies: Python ≥ 3.12 standard library. Measurements come from
   **media-core through its CLI only** (`python -m media_core <cmd> ... --json`, subprocess) and from
   ffmpeg filters. ffmpeg/ffprobe are found by `--ffmpeg/--ffprobe`, then `TIG_FFMPEG/TIG_FFPROBE`,
   then `PATH`.
