@@ -169,6 +169,8 @@ supported in 0.1.0-beta; CI runs them only on manual dispatch, without failing t
 - **Evidence** (Ubuntu, macOS): five tests that emulate Windows program lookup (`PATH`/`PATHEXT`) fail on a
   POSIX filesystem. Windows lookup on Windows is tested and passes.
 - **Agent KB** (macOS): `doctor` did not report one fake-agent case (`test_doctor_fake_agent_found_missed_error`).
-- **Skills** tests are slow on hosted runners (one media dry run exceeded 15 minutes on Windows; it is
-  excluded from CI and runs in the local clean-checkout suite).
+- **Skills** (also on Windows): the two tests that run the `media-qc-before-publish` example exceeded their
+  10- and 15-minute limits on GitHub's hosted Windows runners, on Python 3.12 and 3.13; the cause is not yet
+  identified (locally the example finishes in under a minute). They are excluded from CI and run in the
+  local clean-checkout suite.
 
