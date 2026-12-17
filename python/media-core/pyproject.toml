@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=78.1.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tig-media-core"            # provisional name
+version = "0.0.0"
+description = "Deterministic media timing and QC measurements (PTS-exact video events, audio onsets, loudness, A/V offset)."
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]     # ffmpeg/ffprobe are external binaries found at run time
+# Licence: MIT (LICENSE at the repository root).
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+tig-media = "media_core.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests"]
+testpaths = ["tests"]
+markers = [
+  "slow: long media or memory measurements (run with -m slow)",
+  "needs_ffmpeg: requires ffmpeg/ffprobe",
+]

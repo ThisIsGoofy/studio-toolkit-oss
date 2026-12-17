@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=78.1.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tig-motion-specs"
+version = "0.0.0"
+description = "Named UI motion tokens: validate, compile to Luau data, check TweenTrace recordings for conformance, diff versions (private, pre-release)"
+readme = "README.md"
+requires-python = ">=3.10"
+# conform also needs the TweenTrace analyzer (luau/tweentrace/analyzer, which needs numpy);
+# it is found at run time, see src/motion_specs/analyzer_bridge.py.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+tig-motion = "motion_specs.cli:run"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+markers = [
+    "slow: long-running tests (huge token graphs)",
+    "needs_lune: needs the Lune binary named by TIG_LUNE",
+]

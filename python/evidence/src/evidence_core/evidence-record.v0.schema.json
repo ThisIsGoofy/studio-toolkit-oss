@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tig.evidence-record/v0",
+  "title": "Evidence record v0",
+  "description": "A claim about a build and the evidence for it (specs/evidence.md section 2). Rules R1-R4 and the conditional requirements are expressed in allOf so external validators enforce them too; R5 (record_id equals the SHA-256 of the canonical JSON without record_id), duplicate artifact paths and timestamp order are checked in code only. The custom format tig-relpath is enforced by evidence_core and is the authority; the pattern next to it encodes the same segment rules for external validators (no empty, '.' or '..' segments, no leading or trailing '/', no backslash, ':' or control characters, no segment ending in '.' or space, no Windows device names, no '~' followed by a digit) except the 255-character segment limit.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "record_id", "created_at", "claim", "status", "evidence_label", "device", "build"],
+  "properties": {
+    "schema": {"const": "tig.evidence-record/v0"},
+    "record_id": {"$ref": "#/$defs/sha256"},
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "(Z|z|\\+00:00)$",
+      "description": "RFC 3339, UTC (Z or +00:00)"
+    },
+    "claim": {"$ref": "#/$defs/claim"},
+    "status": {"enum": ["experimental", "verified", "production", "outdated"]},
+    "evidence_label": {"enum": ["PLAYED", "SIMULATED", "FORCED", "DEV_UNLOCK", "EMULATOR", "NOT_TESTED"]},
+    "device": {"$ref": "#/$defs/device"},
+    "build": {"$ref": "#/$defs/build"},
+    "artifacts": {"type": "array", "items": {"$ref": "#/$defs/artifact"}},
+    "receipts": {"type": "array", "items": {"$ref": "#/$defs/receipt"}},
+    "approver": {"$ref": "#/$defs/approver"},
+    "live": {"$ref": "#/$defs/live"},
+    "supersedes": {"$ref": "#/$defs/sha256"},
+    "superseded_by": {"$ref": "#/$defs/sha256"},
+    "outdated_reason": {"type": "string", "minLength": 1},
+    "notes": {"type": "string"}
+  },
+  "allOf": [
+    {
+      "$comment": "R1: production needs live, evidence_label PLAYED and a physical or desktop device",
+      "if": {"properties": {"status": {"const": "production"}}, "required": ["status"]},
+      "then": {
+        "required": ["live"],
+        "properties": {
+          "evidence_label": {"const": "PLAYED"},
+          "device": {"properties": {"class": {"enum": ["physical", "desktop"]}}}
+        }
+      }
+    },
+    {
+      "$comment": "R2: verified needs at least one artifact or receipt",
+      "if": {"properties": {"status": {"const": "verified"}}, "required": ["status"]},
+      "then": {
+        "anyOf": [
+          {"required": ["artifacts"], "properties": {"artifacts": {"minItems": 1}}},
+          {"required": ["receipts"], "properties": {"receipts": {"minItems": 1}}}
+        ]
+      }
+    },
+    {
+      "$comment": "R3a: EMULATOR needs device.class emulator",
+      "if": {"properties": {"evidence_label": {"const": "EMULATOR"}}, "required": ["evidence_label"]},
+      "then": {"properties": {"device": {"properties": {"class": {"const": "emulator"}}}}}
+    },
+    {
+      "$comment": "R3b: device.class emulator needs EMULATOR",
+      "if": {
+        "properties": {"device": {"properties": {"class": {"const": "emulator"}}, "required": ["class"]}},
+        "required": ["device"]
+      },
+      "then": {"properties": {"evidence_label": {"const": "EMULATOR"}}}
+    },
+    {
+      "$comment": "R4: NOT_TESTED forbids verified and production",
+      "if": {"properties": {"evidence_label": {"const": "NOT_TESTED"}}, "required": ["evidence_label"]},
+      "then": {"properties": {"status": {"not": {"enum": ["verified", "production"]}}}}
+    },
+    {
+      "$comment": "A decision needs an approver",
+      "if": {
+        "properties": {"claim": {"properties": {"kind": {"const": "decision"}}, "required": ["kind"]}},
+        "required": ["claim"]
+      },
+      "then": {"required": ["approver"]}
+    },
+    {
+      "$comment": "outdated needs superseded_by and outdated_reason",
+      "if": {"properties": {"status": {"const": "outdated"}}, "required": ["status"]},
+      "then": {"required": ["superseded_by", "outdated_reason"]}
+    },
+    {
+      "$comment": "vcs none carries no commit, tree or dirty flag",
+      "if": {
+        "properties": {"build": {"properties": {"vcs": {"const": "none"}}, "required": ["vcs"]}},
+        "required": ["build"]
+      },
+      "then": {
+        "properties": {
+          "build": {
+            "not": {
+              "anyOf": [{"required": ["commit"]}, {"required": ["tree"]}, {"required": ["dirty"]}]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "git_oid": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "date_time": {"type": "string", "format": "date-time"},
+    "relpath": {
+      "type": "string",
+      "format": "tig-relpath",
+      "minLength": 1,
+      "maxLength": 4096,
+      "pattern": "^(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][1-9\u00b9\u00b2\u00b3]|[Ll][Pp][Tt][1-9\u00b9\u00b2\u00b3]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:\\.|/|$))(?![^/]*~[0-9])[^/\\\\:\\u0000-\\u001f\\u007f]*[^/\\\\:\\u0000-\\u001f\\u007f. ](?:/(?!(?:[Cc][Oo][Nn]|[Pp][Rr][Nn]|[Aa][Uu][Xx]|[Nn][Uu][Ll]|[Cc][Oo][Mm][1-9\u00b9\u00b2\u00b3]|[Ll][Pp][Tt][1-9\u00b9\u00b2\u00b3]|[Cc][Oo][Nn][Ii][Nn]\\$|[Cc][Oo][Nn][Oo][Uu][Tt]\\$) *(?:\\.|/|$))(?![^/]*~[0-9])[^/\\\\:\\u0000-\\u001f\\u007f]*[^/\\\\:\\u0000-\\u001f\\u007f. ])*$"
+    },
+    "metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "value", "unit"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "value": {"type": ["number", "string", "boolean"]},
+        "unit": {"type": "string"},
+        "tolerance": {"type": "number", "minimum": 0}
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["statement", "kind"],
+      "properties": {
+        "statement": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["measurement", "test-run", "observation", "decision"]},
+        "metrics": {"type": "array", "items": {"$ref": "#/$defs/metric"}},
+        "verifier": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "params"],
+          "properties": {
+            "name": {"type": "string", "minLength": 1, "maxLength": 200},
+            "params": {"type": "object"}
+          }
+        }
+      }
+    },
+    "device": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["class"],
+      "properties": {
+        "class": {"enum": ["desktop", "emulator", "physical", "ci", "none"]},
+        "os": {"type": "string"},
+        "model": {"type": "string"},
+        "notes": {"type": "string"}
+      }
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vcs"],
+      "properties": {
+        "vcs": {"enum": ["git", "none"]},
+        "commit": {"$ref": "#/$defs/git_oid"},
+        "dirty": {"type": "boolean"},
+        "tree": {"$ref": "#/$defs/git_oid"},
+        "describe": {"type": "string"}
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "size"],
+      "properties": {
+        "path": {"$ref": "#/$defs/relpath"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "size": {"type": "integer", "minimum": 0, "maximum": 9223372036854775807},
+        "media_type": {"type": "string", "minLength": 1},
+        "role": {"type": "string", "minLength": 1}
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "tool", "argv", "exit_code", "started", "ended"],
+      "properties": {
+        "kind": {"enum": ["test-run", "tool-run"]},
+        "tool": {"type": "string", "minLength": 1},
+        "tool_version": {"type": "string"},
+        "argv": {
+          "description": "DATA ONLY. Never executed by any tool.",
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string"}
+        },
+        "exit_code": {"type": "integer", "minimum": -2147483648, "maximum": 4294967295},
+        "started": {"$ref": "#/$defs/date_time"},
+        "ended": {"$ref": "#/$defs/date_time"},
+        "stdout_sha256": {"$ref": "#/$defs/sha256"},
+        "result_sha256": {"$ref": "#/$defs/sha256"},
+        "summary": {"type": "object"}
+      }
+    },
+    "approver": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "at"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "role": {"type": "string"},
+        "at": {"$ref": "#/$defs/date_time"}
+      }
+    },
+    "live": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["build_id", "window_start", "window_end", "source"],
+      "properties": {
+        "build_id": {"type": "string", "minLength": 1},
+        "window_start": {"$ref": "#/$defs/date_time"},
+        "window_end": {"$ref": "#/$defs/date_time"},
+        "source": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

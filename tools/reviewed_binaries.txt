@@ -1,0 +1,3 @@
+# Reviewed binary files (scan_staged.py): sha256, two spaces, path. Generated demo previews, no metadata chunks.
+fcc1b67fff12d075245710b2c3f14d4e180ab8e9f93035e23a94f88dc1ad1207  demos/media/reference-animation/preview.png
+bbc3e0f7076ffb2f82e0911b7719dca28b67ffd15f4f597af045aead40c5e190  demos/media/video-audio-analysis/preview.png

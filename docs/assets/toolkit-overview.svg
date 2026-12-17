@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+  <title id="title">Studio Toolkit overview</title>
+  <desc id="desc">Inputs (video and audio, Roblox places and UI, team notes, agent claims) go to ten product areas grouped as media, Roblox and knowledge tools. Each tool prints measurements or "not measured". Results can be stored in an evidence record with SHA-256 hashes, and a person decides. Studio Skills let Claude Code or Codex agents drive the tools.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6770"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2933; }
+    .h { font-size: 15px; font-weight: 700; }
+    .t { font-size: 13px; }
+    .s { font-size: 11.5px; fill: #52606d; }
+    .in { fill: #f5f7fa; stroke: #9aa5b1; stroke-width: 1.2; }
+    .grp { fill: none; stroke: #9aa5b1; stroke-width: 1.2; stroke-dasharray: 5 4; }
+    .media { fill: #e3f0fb; stroke: #4a90c8; stroke-width: 1.2; }
+    .rbx { fill: #e8f5e9; stroke: #4c9a5a; stroke-width: 1.2; }
+    .kb { fill: #fdf3e1; stroke: #c99632; stroke-width: 1.2; }
+    .ev { fill: #f1e8fa; stroke: #8a5cc2; stroke-width: 1.4; }
+    .sk { fill: #eef1f4; stroke: #5b6770; stroke-width: 1.2; }
+    .line { stroke: #5b6770; stroke-width: 1.4; fill: none; }
+  </style>
+  <rect x="0" y="0" width="960" height="520" fill="#ffffff"/>
+
+  <!-- Inputs -->
+  <text x="20" y="30" class="h">What you have</text>
+  <rect x="20" y="48" width="170" height="52" rx="8" class="in"/>
+  <text x="32" y="70" class="t">Video and audio clips</text>
+  <text x="32" y="88" class="s">trailers, UI captures</text>
+  <rect x="20" y="118" width="170" height="70" rx="8" class="in"/>
+  <text x="32" y="140" class="t">Roblox work</text>
+  <text x="32" y="158" class="s">places, UI motion,</text>
+  <text x="32" y="174" class="s">cameras, meshes, textures</text>
+  <rect x="20" y="206" width="170" height="52" rx="8" class="in"/>
+  <text x="32" y="228" class="t">Team notes</text>
+  <text x="32" y="246" class="s">a Markdown knowledge base</text>
+  <rect x="20" y="276" width="170" height="52" rx="8" class="in"/>
+  <text x="32" y="298" class="t">An agent's claim</text>
+  <text x="32" y="316" class="s">"done, tested, smooth"</text>
+
+  <!-- Arrows inputs to tools -->
+  <path d="M190,74 L238,74" class="line" marker-end="url(#arrow)"/>
+  <path d="M190,153 L238,153" class="line" marker-end="url(#arrow)"/>
+  <path d="M190,232 L238,232" class="line" marker-end="url(#arrow)"/>
+
+  <!-- Tool groups -->
+  <text x="240" y="30" class="h">Measuring tools (8 of the 10 areas)</text>
+  <rect x="240" y="44" width="420" height="62" rx="10" class="grp"/>
+  <rect x="252" y="54" width="196" height="42" rx="7" class="media"/>
+  <text x="264" y="72" class="t">Media Core</text>
+  <text x="264" y="88" class="s">timing, integrity, loudness</text>
+  <rect x="456" y="54" width="194" height="42" rx="7" class="media"/>
+  <text x="468" y="72" class="t">Video Analysis MCP</text>
+  <text x="468" y="88" class="s">video facts for agents</text>
+
+  <rect x="240" y="116" width="420" height="104" rx="10" class="grp"/>
+  <rect x="252" y="126" width="128" height="40" rx="7" class="rbx"/>
+  <text x="262" y="143" class="t">TweenTrace</text>
+  <text x="262" y="158" class="s">records UI motion</text>
+  <rect x="386" y="126" width="128" height="40" rx="7" class="rbx"/>
+  <text x="396" y="143" class="t">CameraLease</text>
+  <text x="396" y="158" class="s">camera hand-off</text>
+  <rect x="520" y="126" width="130" height="40" rx="7" class="rbx"/>
+  <text x="530" y="143" class="t">Motion Specs</text>
+  <text x="530" y="158" class="s">named motion tokens</text>
+  <rect x="252" y="172" width="196" height="40" rx="7" class="rbx"/>
+  <text x="262" y="189" class="t">Asset Readiness</text>
+  <text x="262" y="204" class="s">import limits, before upload</text>
+  <rect x="456" y="172" width="194" height="40" rx="7" class="rbx"/>
+  <text x="466" y="189" class="t">Roblox Inspector</text>
+  <text x="466" y="204" class="s">read place files, no Studio</text>
+
+  <rect x="240" y="230" width="420" height="54" rx="10" class="grp"/>
+  <rect x="252" y="238" width="398" height="38" rx="7" class="kb"/>
+  <text x="264" y="255" class="t">Knowledge Tools</text>
+  <text x="264" y="270" class="s">lint notes, point agents at them, measure retrieval</text>
+
+  <!-- Measurements output -->
+  <path d="M660,164 L712,164" class="line" marker-end="url(#arrow)"/>
+  <rect x="714" y="112" width="226" height="104" rx="10" class="in"/>
+  <text x="728" y="136" class="h">Measurements</text>
+  <text x="728" y="158" class="s">numbers with their precision,</text>
+  <text x="728" y="175" class="s">or an explicit "not measured";</text>
+  <text x="728" y="192" class="s">a missing measurement is</text>
+  <text x="728" y="209" class="s">never turned into a pass</text>
+
+  <!-- Evidence -->
+  <path d="M827,216 L827,262" class="line" marker-end="url(#arrow)"/>
+  <path d="M190,302 C 420,330 600,300 712,300" class="line" marker-end="url(#arrow)"/>
+  <rect x="714" y="264" width="226" height="96" rx="10" class="ev"/>
+  <text x="728" y="288" class="h">Evidence (tig-evidence)</text>
+  <text x="728" y="308" class="s">claim, label, device class,</text>
+  <text x="728" y="325" class="s">SHA-256 of each artifact:</text>
+  <text x="728" y="342" class="s">proves which bytes, not the claim</text>
+
+  <path d="M827,360 L827,402" class="line" marker-end="url(#arrow)"/>
+  <rect x="714" y="404" width="226" height="52" rx="10" class="in"/>
+  <text x="728" y="426" class="t">A person decides</text>
+  <text x="728" y="444" class="s">taste, release, publication</text>
+
+  <!-- Skills bar -->
+  <rect x="20" y="372" width="640" height="96" rx="10" class="sk"/>
+  <text x="36" y="398" class="h">Studio Skills: six agent skills for Claude Code and Codex</text>
+  <text x="36" y="422" class="s">measure-ui-motion, verify-camera-restoration, inspect-place-before-merge,</text>
+  <text x="36" y="440" class="s">media-qc-before-publish, asset-import-preflight, independent-review:</text>
+  <text x="36" y="458" class="s">each runs the tools above and ends in an evidence record, or says why it cannot</text>
+  <path d="M450,372 L450,292" class="line" marker-end="url(#arrow)"/>
+  <path d="M660,414 L712,330" class="line" marker-end="url(#arrow)"/>
+
+  <text x="20" y="500" class="s">Ten areas: the eight tools above, Evidence and Studio Skills. Status per area is in the README table. Tested on Windows 11 only.</text>
+</svg>

@@ -1,0 +1,47 @@
+{
+  "schema": "tig.motion-spec/v0",
+  "name": "playground-ui",
+  "description": "Three UI motions for an original, kid-friendly playground game: a play button press, a shop panel opening and a coin toast sliding in. Demo input for demos/roblox/motion-conformance.",
+  "tokens": {
+    "duration.press": 0.08,
+    "duration.fast": 0.12,
+    "duration.base": 0.24,
+    "delay.short": 0.04,
+    "ease.out": {"style": "Quad", "direction": "Out"},
+    "ease.pop": {"style": "Back", "direction": "Out"},
+    "scale.rest": 1,
+    "scale.pressed": 0.92,
+    "size.panel.closed": {"udim2": [0, 0, 0, 0]},
+    "size.panel.open": {"udim2": [0.5, 0, 0.4, 0]},
+    "position.toast.hidden": {"udim2": [0.5, 0, 1.15, 0]},
+    "position.toast.shown": {"udim2": [0.5, 0, 0.9, 0]},
+    "alpha.hidden": 1,
+    "alpha.shown": 0
+  },
+  "motions": {
+    "button.press": {
+      "description": "The play button squashes a little, then pops back (UIScale.Scale).",
+      "steps": [
+        {"property": "Scale", "from": "scale.rest", "to": "scale.pressed", "duration": "duration.press", "ease": "ease.out"},
+        {"property": "Scale", "to": "scale.rest", "duration": "duration.fast", "ease": "ease.pop", "delay": "duration.press"}
+      ],
+      "tolerance": {"start_ms": 20, "end_ms": 20, "value_unit": 0.01}
+    },
+    "panel.open": {
+      "description": "The shop panel grows from nothing and fades in.",
+      "steps": [
+        {"property": "Size", "from": "size.panel.closed", "to": "size.panel.open", "duration": "duration.base", "ease": "ease.out"},
+        {"property": "BackgroundTransparency", "from": "alpha.hidden", "to": "alpha.shown", "duration": "duration.fast", "ease": "ease.out", "delay": "delay.short"}
+      ],
+      "tolerance": {"start_ms": 20, "end_ms": 20, "value_px": 1, "value_unit": 0.01}
+    },
+    "toast.in": {
+      "description": "A 'you found a coin' toast slides up from below the screen and fades in.",
+      "steps": [
+        {"property": "Position", "from": "position.toast.hidden", "to": "position.toast.shown", "duration": "duration.base", "ease": "ease.pop"},
+        {"property": "BackgroundTransparency", "from": "alpha.hidden", "to": "alpha.shown", "duration": "duration.fast", "ease": "ease.out"}
+      ],
+      "tolerance": {"start_ms": 20, "end_ms": 20, "value_px": 1, "value_unit": 0.01}
+    }
+  }
+}

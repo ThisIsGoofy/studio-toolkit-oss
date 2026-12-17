@@ -1,0 +1,54 @@
+{
+  "schema": "tig.motion-spec/v0",
+  "name": "motion-specs-kit",
+  "description": "Motions for the Studio check kit (luau/motion-specs/kit). button.press and its tokens are copied unchanged from python/motion-specs/examples/studio-ui.motion.json; the kit.* motions are longer, single-purpose motions so a mid-way interruption lands well inside a step. End values are exact in float32 (0.25, 0.5, 0.75, whole pixels), so the engine's stored value can equal the spec value exactly.",
+  "tokens": {
+    "duration.instant": 0.08,
+    "duration.fast": 0.12,
+    "duration.press": "duration.instant",
+    "ease.out": {"style": "Quad", "direction": "Out"},
+    "ease.emphasis": {"style": "Back", "direction": "Out"},
+    "ease.linear": {"style": "Linear", "direction": "In"},
+    "size.press.shrink": {"by": {"udim2": [0, -4, 0, -4]}},
+    "size.press.restore": {"by": {"udim2": [0, 4, 0, 4]}},
+    "size.kit.grown": {"udim2": [0, 400, 0, 100]},
+    "size.kit.small": {"udim2": [0, 120, 0, 60]},
+    "size.kit.complete": {"udim2": [0.25, 10, 0, 37]},
+    "alpha.hidden": 1,
+    "alpha.kit.complete": 0.25,
+    "color.kit.complete": {"color3": [0.25, 0.5, 0.75]}
+  },
+  "motions": {
+    "button.press": {
+      "description": "Shrinks the button by 4 px, then restores it (relative, so it works at any size).",
+      "steps": [
+        {"property": "Size", "to": "size.press.shrink", "duration": "duration.press", "ease": "ease.out"},
+        {"property": "Size", "to": "size.press.restore", "duration": "duration.fast", "ease": "ease.emphasis", "delay": "duration.press"}
+      ],
+      "tolerance": {"start_ms": 20, "end_ms": 20, "value_px": 1, "value_unit": 0.01, "stall_frames": 2}
+    },
+    "kit.grow": {
+      "description": "One 0.6 s linear Size step, long enough to interrupt mid-way.",
+      "steps": [
+        {"property": "Size", "to": "size.kit.grown", "duration": 0.6, "ease": "ease.linear"}
+      ],
+      "tolerance": {"start_ms": 20, "end_ms": 20, "value_px": 1, "value_unit": 0.01}
+    },
+    "kit.shrink": {
+      "description": "One 0.3 s linear Size step (the second Motion object's play).",
+      "steps": [
+        {"property": "Size", "to": "size.kit.small", "duration": 0.3, "ease": "ease.linear"}
+      ],
+      "tolerance": {"start_ms": 20, "end_ms": 20, "value_px": 1, "value_unit": 0.01}
+    },
+    "kit.complete": {
+      "description": "Three properties, three easings, one delayed step: every end value must land exactly.",
+      "steps": [
+        {"property": "Size", "to": "size.kit.complete", "duration": 0.4, "ease": "ease.out"},
+        {"property": "BackgroundTransparency", "from": "alpha.hidden", "to": "alpha.kit.complete", "duration": 0.3, "ease": "ease.emphasis"},
+        {"property": "BackgroundColor3", "to": "color.kit.complete", "duration": 0.3, "ease": {"style": "Sine", "direction": "InOut"}, "delay": 0.1}
+      ],
+      "tolerance": {"start_ms": 20, "end_ms": 20, "value_px": 1, "value_unit": 0.01}
+    }
+  }
+}

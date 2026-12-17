@@ -1,0 +1,280 @@
+{
+  "schema": "tig.asset-rules/v0",
+  "name": "roblox-import",
+  "version": "0.1.0",
+  "read_on": "2026-12-16",
+  "notes": "Thresholds come from the Roblox Creator Hub pages named in each rule, read on 2026-12-16. Pages that were checked and gave no number: create.roblox.com/docs/art/modeling/3d-importer (no triangle, file size, texture or joint limits), /docs/parts/meshes, /docs/reference/engine/classes/MeshPart, /docs/art/modeling/rigging (no bone limit), /docs/art/modeling/export-requirements, /docs/parts/textures-decals. Pages that returned 404: /docs/art/modeling/mesh-requirements, /docs/art/modeling/skinning-a-mesh, /docs/art/modeling/skinned-meshes. No rule is VERIFIED in v0: see experiments/RUNBOOK.md.",
+  "rules": [
+    {
+      "id": "RBX-TRI-PER-MESH",
+      "applies_to": ["glb", "gltf", "obj", "fbx"],
+      "check": "max_triangles_per_mesh",
+      "threshold": 20000,
+      "severity": "error",
+      "label": "REPORTED",
+      "source": {
+        "url": "https://create.roblox.com/docs/art/modeling/specifications",
+        "read_on": "2026-12-16",
+        "quote_summary": "General specifications: 'Individual meshes can not exceed 20,000 triangles.'"
+      },
+      "notes": "Counted per glTF mesh (all primitives together; mode 4 = count/3, strips and fans = count-2) and per OBJ object ('o'; the whole file when there is none). That one glTF mesh or OBJ object becomes one MeshPart is INFERRED, not documented."
+    },
+    {
+      "id": "RBX-TEX-MAX-DIM",
+      "applies_to": ["glb", "gltf", "obj", "png", "jpeg"],
+      "check": "max_texture_dimension",
+      "threshold": 4096,
+      "severity": "error",
+      "label": "REPORTED",
+      "source": {
+        "url": "https://create.roblox.com/docs/art/modeling/texture-specifications",
+        "read_on": "2026-12-16",
+        "quote_summary": "Texture specifications: Roblox supports up to 4096x4096 pixel texture resolutions (4K)."
+      },
+      "notes": "Width and height are each compared with the threshold (a 4096x4096 image passes, 4097 on either side fails). The same page also says 'up to 1024x1024 pixel spaces for texture maps': see RBX-TEX-1024-NOTE."
+    },
+    {
+      "id": "RBX-TEX-1024-NOTE",
+      "applies_to": ["glb", "gltf", "obj", "png", "jpeg"],
+      "check": "max_texture_dimension",
+      "threshold": 1024,
+      "severity": "info",
+      "label": "REPORTED",
+      "source": {
+        "url": "https://create.roblox.com/docs/art/modeling/texture-specifications",
+        "read_on": "2026-12-16",
+        "quote_summary": "Texture specifications, UV mapping section: Roblox supports up to 1024x1024 pixel spaces for texture maps."
+      },
+      "notes": "The page states both 4096x4096 and 1024x1024; which applies after import is unverified. Info only until an import experiment settles it (experiments/RUNBOOK.md, case tex-*)."
+    },
+    {
+      "id": "RBX-TEX-MARKETPLACE",
+      "applies_to": ["glb", "gltf", "obj", "png", "jpeg"],
+      "check": "max_texture_dimension",
+      "threshold": 2048,
+      "severity": "info",
+      "label": "REPORTED",
+      "source": {
+        "url": "https://create.roblox.com/docs/art/characters/specifications",
+        "read_on": "2026-12-16",
+        "quote_summary": "Character body specifications: textures for Marketplace assets can't exceed 2048x2048 resolution."
+      },
+      "notes": "Applies to Marketplace (avatar) assets only, so it is info for general imports."
+    },
+    {
+      "id": "RBX-IMAGE-UPLOAD-DIM",
+      "applies_to": ["png", "jpeg"],
+      "check": "image_dimension_below",
+      "threshold": 8000,
+      "severity": "error",
+      "label": "REPORTED",
+      "source": {
+        "url": "https://create.roblox.com/docs/cloud/guides/usage-assets",
+        "read_on": "2026-12-16",
+        "quote_summary": "Usage guide for assets (Open Cloud): Decal/Image uploads must be smaller than 8000x8000 pixels."
+      },
+      "notes": "Strictly smaller: 7999 passes, 8000 fails. Documented for Open Cloud asset uploads."
+    },
+    {
+      "id": "RBX-FILE-SIZE",
+      "applies_to": ["glb", "gltf", "obj", "fbx", "png", "jpeg"],
+      "check": "max_file_bytes",
+      "threshold": 20000000,
+      "severity": "warn",
+      "label": "REPORTED",
+      "source": {
+        "url": "https://create.roblox.com/docs/cloud/guides/usage-assets",
+        "read_on": "2026-12-16",
+        "quote_summary": "Usage guide for assets (Open Cloud): each call creates or updates one asset with a file size up to 20 MB."
+      },
+      "notes": "The 20 MB figure is documented for the Open Cloud Create/Update Asset endpoints; no Studio 3D Importer file size limit was found in the docs (INFERRED that it may differ, hence warn). 'MB' is read as 10^6 bytes (the smaller reading). For .gltf only the .gltf file itself is measured, not its external .bin or images."
+    },
+    {
+      "id": "RBX-FORMAT-MESH",
+      "applies_to": ["glb", "gltf", "obj", "fbx"],
+      "check": "allowed_formats",
+      "threshold": ["fbx", "obj", "gltf", "glb"],
+      "severity": "error",
+      "label": "REPORTED",
+      "source": {
+        "url": "https://create.roblox.com/docs/art/modeling/3d-importer",
+        "read_on": "2026-12-16",
+        "quote_summary": "Importer: meshes import in the .fbx, .obj or .gltf format; .gltf and .glb files import with a different hierarchy than .fbx."
+      },
+      "notes": "Format is detected from the file content, not only the extension."
+    },
+    {
+      "id": "RBX-FORMAT-IMAGE",
+      "applies_to": ["png", "jpeg"],
+      "check": "allowed_formats",
+      "threshold": ["png", "jpeg"],
+      "severity": "error",
+      "label": "REPORTED",
+      "source": {
+        "url": "https://create.roblox.com/docs/art/modeling/texture-specifications",
+        "read_on": "2026-12-16",
+        "quote_summary": "Texture specifications: separately uploaded textures must be .png, .jpg, .tga or .bmp (the Importer page adds .gif)."
+      },
+      "notes": "v0 reads PNG and JPEG only; .tga, .bmp and .gif are documented as accepted but are refused as unsupported input by this tool."
+    },
+    {
+      "id": "RBX-OPENCLOUD-MODEL-FORMAT",
+      "applies_to": ["obj"],
+      "check": "allowed_formats",
+      "threshold": ["fbx", "gltf", "glb"],
+      "severity": "info",
+      "label": "REPORTED",
+      "source": {
+        "url": "https://create.roblox.com/docs/cloud/guides/usage-assets",
+        "read_on": "2026-12-16",
+        "quote_summary": "Usage guide for assets (Open Cloud): the Model asset type lists .fbx, .gltf, .glb, .rbxm and .rbxmx; .obj is not listed."
+      },
+      "notes": "OBJ imports through Studio's 3D Importer (RBX-FORMAT-MESH) but is not listed for Open Cloud model uploads."
+    },
+    {
+      "id": "RBX-EMBEDDED-IMAGE-FORMAT",
+      "applies_to": ["glb", "gltf", "obj"],
+      "check": "texture_image_formats",
+      "threshold": ["png", "jpeg"],
+      "severity": "warn",
+      "label": "INFERRED",
+      "source": {
+        "url": null,
+        "read_on": "2026-12-16",
+        "quote_summary": "",
+        "inferred_reason": "The Importer and Texture specification pages list .png/.jpg/.tga/.bmp/.gif for images; no page says which image formats inside a glTF (e.g. KTX2, WebP via extensions) the 3D Importer reads. Images this tool cannot identify as PNG or JPEG are flagged."
+      },
+      "notes": "Unreadable or missing referenced images are reported as not_inspected."
+    },
+    {
+      "id": "RBX-SKIN-INFLUENCES",
+      "applies_to": ["glb", "gltf", "fbx"],
+      "check": "max_influences_per_vertex",
+      "threshold": 4,
+      "severity": "error",
+      "label": "REPORTED",
+      "source": {
+        "url": "https://create.roblox.com/docs/art/modeling/specifications",
+        "read_on": "2026-12-16",
+        "quote_summary": "General specifications: a vertex can not be influenced by more than 4 bones or joints."
+      },
+      "notes": "Measured as the largest number of non-zero weights on one vertex over all WEIGHTS_n sets."
+    },
+    {
+      "id": "RBX-SKIN-JOINTS",
+      "applies_to": ["glb", "gltf", "fbx"],
+      "check": "max_joints_per_skin",
+      "threshold": 52,
+      "severity": "warn",
+      "label": "INFERRED",
+      "source": {
+        "url": "https://create.roblox.com/docs/art/characters/specifications",
+        "read_on": "2026-12-16",
+        "quote_summary": "Character body specifications: an advanced R15 rig can 'support up to 37 additional optional bones or joints'.",
+        "inferred_reason": "No general joint limit for skinned meshes was found (rigging page states none; the skinned-mesh pages tried returned 404). 52 = the 15 R15 parts + 37 optional bones from the character page; it is a placeholder to be confirmed by the experiment kit (case skin-joints-*), hence warn, not error."
+      },
+      "notes": "Counted as len(skin.joints) per glTF skin."
+    },
+    {
+      "id": "RBX-SCALE-RANGE",
+      "applies_to": ["glb", "gltf", "obj"],
+      "check": "bounds_extent_range",
+      "threshold": {"min": 0.05, "max": 2048},
+      "severity": "warn",
+      "label": "INFERRED",
+      "source": {
+        "url": "https://create.roblox.com/docs/art/modeling/3d-importer",
+        "read_on": "2026-12-16",
+        "quote_summary": "Importer: Scale Unit sets what units the file was modeled in so it is sized appropriately; the default is Studs.",
+        "inferred_reason": "No documented size limit. A largest extent under 0.05 or over 2048 file units usually means wrong units (centimetres vs metres vs studs); the numbers are our heuristic."
+      },
+      "notes": "Uses the scene's world-space bounds (accessor min/max through node TRS/matrices); OBJ uses raw vertex bounds."
+    },
+    {
+      "id": "RBX-UV-SETS",
+      "applies_to": ["glb", "gltf", "obj", "fbx"],
+      "check": "max_uv_sets",
+      "threshold": 1,
+      "severity": "warn",
+      "label": "REPORTED",
+      "source": {
+        "url": "https://create.roblox.com/docs/art/modeling/texture-specifications",
+        "read_on": "2026-12-16",
+        "quote_summary": "Texture specifications: use a single UV set for each component, such as a humanoid or accessory."
+      },
+      "notes": "Counted as TEXCOORD_n attributes per glTF primitive."
+    },
+    {
+      "id": "RBX-UV-RANGE",
+      "applies_to": ["glb", "gltf"],
+      "check": "uv_within_unit_square",
+      "threshold": {"min": 0.0, "max": 1.0, "tolerance": 1e-6},
+      "severity": "warn",
+      "label": "REPORTED",
+      "source": {
+        "url": "https://create.roblox.com/docs/art/modeling/texture-specifications",
+        "read_on": "2026-12-16",
+        "quote_summary": "Texture specifications: all UVs must be created within a 0:1 space."
+      },
+      "notes": "Uses TEXCOORD_0 accessor min/max (computed from the data when absent)."
+    },
+    {
+      "id": "RBX-NPOT-TEXTURE",
+      "applies_to": ["glb", "gltf", "obj", "png", "jpeg"],
+      "check": "power_of_two_textures",
+      "threshold": null,
+      "severity": "info",
+      "label": "INFERRED",
+      "source": {
+        "url": "https://create.roblox.com/docs/parts/textures-decals",
+        "read_on": "2026-12-16",
+        "quote_summary": "Textures and decals: pixelated textures keep their uploaded size, including sizes that aren't a power of 2.",
+        "inferred_reason": "Non-power-of-two sizes are accepted per the page; the size guidance on the texture specifications page uses powers of two (256, 512, 1024), so a non-power-of-two size is reported as information only."
+      },
+      "notes": ""
+    },
+    {
+      "id": "RBX-EXTENSIONS-REQUIRED",
+      "applies_to": ["glb", "gltf"],
+      "check": "extensions_required_supported",
+      "threshold": [],
+      "severity": "warn",
+      "label": "INFERRED",
+      "source": {
+        "url": null,
+        "read_on": "2026-12-16",
+        "quote_summary": "",
+        "inferred_reason": "No Roblox page found lists which glTF extensions the 3D Importer supports. A file that lists extensionsRequired cannot be loaded by a reader without them, so every required extension not on the (empty) known-supported list is flagged."
+      },
+      "notes": "Add an extension to the threshold list only with a VERIFIED import experiment."
+    },
+    {
+      "id": "RBX-ONE-MATERIAL-PER-MESH",
+      "applies_to": ["glb", "gltf", "fbx"],
+      "check": "max_materials_per_mesh",
+      "threshold": 1,
+      "severity": "warn",
+      "label": "REPORTED",
+      "source": {
+        "url": "https://create.roblox.com/docs/art/modeling/texture-specifications",
+        "read_on": "2026-12-16",
+        "quote_summary": "Texture specifications: mesh objects can only have one material assigned."
+      },
+      "notes": "A glTF mesh whose primitives use more than one material. How the importer splits such a mesh is unverified."
+    },
+    {
+      "id": "RBX-ONE-ANIMATION",
+      "applies_to": ["glb", "gltf", "fbx"],
+      "check": "max_animations",
+      "threshold": 1,
+      "severity": "warn",
+      "label": "REPORTED",
+      "source": {
+        "url": "https://create.roblox.com/docs/art/modeling/specifications",
+        "read_on": "2026-12-16",
+        "quote_summary": "General specifications: only a single animation track can be exported with a mesh or model."
+      },
+      "notes": "Counted as glTF animations."
+    }
+  ]
+}

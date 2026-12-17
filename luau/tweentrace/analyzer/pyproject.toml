@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=78.1.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tweentrace-analyzer"
+version = "0.0.0"
+description = "Parses TweenTrace dumps from Roblox Studio Output or log files and reports timing, value and overhead numbers (feasibility kit)."
+requires-python = ">=3.10"
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+tig-tweentrace = "tweentrace_analyzer.cli:main"
+
+[tool.setuptools]
+packages = ["tweentrace_analyzer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "needs_lune: needs the Lune binary named by TIG_LUNE",
+    "slow: slow test",
+]

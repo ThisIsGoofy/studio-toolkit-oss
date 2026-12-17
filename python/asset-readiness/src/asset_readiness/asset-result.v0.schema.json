@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tig.asset-result/v0",
+  "title": "tig-asset result envelope, v0 (provisional)",
+  "description": "Printed by `tig-asset check --json` (exit 0 or 3) and `tig-asset rules --json`. Errors (exit 1/2) print a tig.error/v0 object instead; for check, details.files lists the files that could not be inspected and details.partial_result holds the result for the others.",
+  "type": "object",
+  "required": ["schema", "tool", "tool_version", "command", "status", "input", "params", "warnings", "result"],
+  "properties": {
+    "schema": {"const": "tig.asset-result/v0"},
+    "tool": {"const": "tig-asset"},
+    "tool_version": {"type": "string"},
+    "command": {"enum": ["check", "rules"]},
+    "status": {"enum": ["ok", "empty"], "description": "check: always ok (exit 3 marks error-severity failures). rules: empty when the rules file has no rules."},
+    "input": {
+      "type": ["object", "null"],
+      "required": ["files"],
+      "properties": {"files": {"type": "array", "items": {"$ref": "#/$defs/input"}}}
+    },
+    "params": {"type": "object", "description": "check: {rules, rules_name, rules_version, no_hash}. rules is the --rules path as given, or 'builtin:roblox-import.v0.json'."},
+    "warnings": {"type": "array", "items": {"type": "object", "required": ["code", "message"],
+      "properties": {"code": {"type": "string"}, "message": {"type": "string"}, "file": {"type": "string"}}}},
+    "result": {
+      "type": "object",
+      "description": "check: {files: [file], summary: {files, errors, warnings, not_inspected}}. rules: {name, version, rules: [rule as in the rules file]}."
+    }
+  },
+  "$defs": {
+    "input": {"type": "object", "required": ["path", "size", "sha256"],
+      "properties": {"path": {"type": "string", "description": "as given on the command line"},
+                     "size": {"type": "integer"}, "sha256": {"type": ["string", "null"]}}},
+    "file": {
+      "type": "object",
+      "required": ["input", "format", "facts", "warnings", "rules", "summary"],
+      "properties": {
+        "input": {"$ref": "#/$defs/input"},
+        "format": {"enum": ["glb", "gltf", "obj", "fbx", "png", "jpeg"]},
+        "facts": {"type": "object", "description": "Format-specific facts; see README 'Facts'. Non-finite numbers are written as null."},
+        "warnings": {"type": "array"},
+        "rules": {"type": "array", "items": {"$ref": "#/$defs/rule_result"}},
+        "summary": {"type": "object", "required": ["pass", "fail", "warn", "not_applicable", "not_inspected"]}
+      }
+    },
+    "rule_result": {
+      "type": "object",
+      "required": ["id", "result", "severity", "label", "check", "threshold", "source", "measured", "message", "subjects"],
+      "properties": {
+        "id": {"type": "string"},
+        "result": {"enum": ["pass", "fail", "warn", "not_applicable", "not_inspected"]},
+        "severity": {"enum": ["error", "warn", "info"]},
+        "label": {"enum": ["REPORTED", "VERIFIED", "INFERRED"]},
+        "check": {"type": "string"},
+        "threshold": {},
+        "source": {"type": "object", "required": ["url", "read_on"]},
+        "measured": {},
+        "message": {"type": "string"},
+        "subjects": {"type": "array", "maxItems": 100},
+        "subjects_total": {"type": "integer"}
+      }
+    }
+  }
+}

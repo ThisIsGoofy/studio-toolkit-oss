@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=78.1.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tig-evidence"
+version = "0.0.0"
+description = "Evidence records: validation, tamper checks, build identity and independent re-measurement (private, pre-release)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+tig-evidence = "evidence_core.cli:run"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+evidence_core = ["*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+markers = [
+    "slow: long-running tests (large artifacts, performance)",
+    "needs_git: tests that need the git binary",
+]

@@ -1,0 +1,84 @@
+# Cross-platform CI (Windows, macOS, Linux). Written in Phase 0; NOT YET RUN: the repository has not been
+# pushed (pushes need owner approval). Standard runners only; no secrets are used.
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  python:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.10", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install ffmpeg
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Linux" ]; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+          if [ "$RUNNER_OS" = "macOS" ]; then brew install ffmpeg; fi
+          if [ "$RUNNER_OS" = "Windows" ]; then choco install ffmpeg -y --no-progress; fi
+      - name: Install test dependencies
+        run: python -m pip install numpy pytest
+      - name: media-core tests
+        working-directory: python/media-core
+        run: python -m pytest -q
+      - name: evidence tests
+        working-directory: python/evidence
+        run: python -m pytest -q
+      - name: tweentrace analyzer tests
+        working-directory: luau/tweentrace/analyzer
+        run: python -m pytest -q
+      - name: camera-lease parser tests
+        working-directory: luau/camera-lease/parser
+        run: python -m pytest -q
+      - name: agent-kb tests
+        working-directory: python/agent-kb
+        run: python -m pytest -q
+      - name: motion-specs tests
+        working-directory: python/motion-specs
+        run: python -m pytest -q
+      - name: asset-readiness tests
+        working-directory: python/asset-readiness
+        run: python -m pytest -q
+      - name: video-mcp tests
+        working-directory: python/video-mcp
+        run: python -m pytest -q
+      - name: skills tests
+        run: python -m pytest skills/tests -q
+      - name: repository tools tests (scan_staged, check_provenance)
+        run: python -m pytest tools/tests -q
+      # Opt-in network guard (docs/security/network-audit.md): reruns every suite with tools/tests/netguard.py,
+      # which blocks and reports sockets to non-loopback hosts, DNS, filesystem calls on network paths and
+      # subprocesses given network URLs/paths. Runs when the workflow is started with NETGUARD=1 (repository
+      # variable) or on manual dispatch; the run fails if any attempt is recorded.
+      - name: network guard (opt-in)
+        if: ${{ vars.NETGUARD == '1' || github.event_name == 'workflow_dispatch' }}
+        shell: bash
+        run: |
+          export PYTHONPATH="$GITHUB_WORKSPACE/tools/tests"
+          for d in python/media-core python/evidence luau/tweentrace/analyzer luau/camera-lease/parser python/agent-kb python/motion-specs python/asset-readiness python/video-mcp; do
+            (cd "$d" && python -m pytest -q -p netguard) || exit 1
+          done
+          python -m pytest -q -p netguard skills/tests tools/tests
+      # Lune suites (tweentrace, camera-lease, motion-specs, roblox-inspector) need Lune 0.10.x;
+      # not installed in CI yet (ROADMAP). Tests that need it skip with a reason when TIG_LUNE is unset.
+  hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Provenance entries
+        run: python tools/check_provenance.py
+      - name: Secret and private-path scan (denylist is private and not available in CI)
+        run: python tools/scan_staged.py --all --no-denylist

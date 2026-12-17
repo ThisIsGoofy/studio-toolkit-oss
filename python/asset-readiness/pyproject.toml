@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=78.1.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tig-asset-readiness"        # provisional name
+version = "0.0.0"
+description = "Offline Roblox import-readiness checks for GLB/glTF, OBJ, FBX (header only), PNG and JPEG (private, pre-release)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+# Licence: MIT (LICENSE at the repository root).
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+tig-asset = "asset_readiness.cli:run"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+asset_readiness = ["rules/*.json", "*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests", "."]
+markers = [
+    "slow: large generated assets and performance measurements",
+]

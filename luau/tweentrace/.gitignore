@@ -1,0 +1,7 @@
+# generated place files and scratch output
+out/
+# analyzer caches
+analyzer/.pytest_cache/
+analyzer/**/__pycache__/
+analyzer/tests/_generated/
+*.rbxl.lock

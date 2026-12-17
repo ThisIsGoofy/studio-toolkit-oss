@@ -1,0 +1,55 @@
+{
+  "_comment": "Pass criteria for the TweenTrace feasibility analysis. The analyzer measures; it only compares the measured numbers with these values. Every criterion below has a value and a _why_ entry. The keys in owner_may_change are judgement calls the owner may tighten or loosen BEFORE a session (never after seeing results). Schema: load_criteria() refuses unknown keys, wrong types and nulls.",
+  "owner_may_change": [
+    "start_end_within_frames",
+    "value_px",
+    "value_unit",
+    "value_deg",
+    "stall_max_frames",
+    "uiscale_px",
+    "overhead_callback_p95_ms",
+    "overhead_frame_p95_delta_ms"
+  ],
+
+  "start_end_within_frames": 1.0,
+  "_why_start_end_within_frames": "Spec default. The recorder samples once per rendered frame, so a tween's first/last visible change can only be located to one frame; the limit is this many frames at the run's measured median frame time (not a nominal 60 fps).",
+
+  "value_px": 0.5,
+  "_why_value_px": "Spec default: half a pixel is below what a player can see and is the rounding half-step of a whole-pixel offset.",
+
+  "value_unit": 0.005,
+  "_why_value_unit": "Spec default for 0-1 properties (transparency, scale, colour): 0.5 % of the range, about one step of an 8-bit colour or alpha channel (1/255 = 0.0039).",
+
+  "value_deg": 0.5,
+  "_why_value_deg": "Rotation has no spec default; 0.5 degree matches the half-pixel rule for a 100 px object (its corner moves under 0.9 px).",
+
+  "stall_max_frames": 1,
+  "_why_stall_max_frames": "A recorded value may lag the expected one by the one-frame sampling uncertainty already allowed for timing; a longer run of frames with no change while the expected value moved visibly is a real freeze.",
+
+  "uiscale_px": 0.5,
+  "_why_uiscale_px": "Same half-pixel rule, applied to AbsoluteSize against Size offsets times the UIScale product.",
+
+  "overhead_callback_p95_ms": 1.0,
+  "_why_overhead_callback_p95_ms": "Owner judgement, initial value: the recorder may use at most 1 ms of a frame at p95, i.e. 6 % of a 16.7 ms (60 fps) frame. The offline Lune indication for 200 changing properties was 0.6-1.2 ms p95, so this is a real test, not a formality.",
+
+  "overhead_frame_p95_delta_ms": 1.0,
+  "_why_overhead_frame_p95_delta_ms": "Owner judgement, initial value: p95 frame time with the recorder on may exceed the recorder-off baseline by at most 1 ms. Measured with the same minimal frame timer in both runs.",
+
+  "offset_int_aware": true,
+  "_why_offset_int_aware": "UDim offsets are stored as whole numbers (Lune truncates; the engine's rule is probed by the runner). With true, timing and px errors are judged against the expected curve rounded the engine's way, so storage alone cannot fail a perfect tween. Raw errors are always reported too.",
+
+  "offset_rounding": "auto",
+  "_why_offset_rounding": "auto = use the engine's own rule measured by the runner's probe (meta.offset_probe), the source of truth. Set a fixed rule (round, round_half_away, round_half_even, floor, ceil, trunc) only to override a probe that failed.",
+
+  "offset_rounding_require_probe": true,
+  "_why_offset_rounding_require_probe": "Inferring the rounding rule from the recorded frames can pick the rule that hides a timing error, so without a probe the integer-aware checks report NO_DATA instead of guessing.",
+
+  "easing_crosscheck_max": 0.001,
+  "_why_easing_crosscheck_max": "Security fix F2. The engine's eased value per frame (expected_frames, from TweenService:GetValue) must match the analyzer's formula for the DECLARED style and direction. In the first desktop Studio run every non-divergent easing agreed to 2e-7; 0.001 is far above float noise and far below any real style mix-up (a Linear tween declared Quad/Out differs by up to 0.25). Above it the run FAILS: the dump's expectation does not belong to the tween it claims.",
+
+  "easing_crosscheck_divergent_max": 0.2,
+  "_why_easing_crosscheck_divergent_max": "Elastic In/Out/InOut and Back InOut: the analyzer's formula is known to differ from the engine (measured 2026-12-16: up to 0.133 for Elastic InOut, 0.066 for Back InOut). 0.2 keeps those honest runs passing while still failing a gross style forgery; for these four easings the cross-check is weaker, and the summary should say so.",
+
+  "overflow_expected_groups": ["memory_cap"],
+  "_why_overflow_expected_groups": "The memory_cap scenario must overflow (maxRows 500 with 50 changing properties); an overflow anywhere else is an incomplete run."
+}

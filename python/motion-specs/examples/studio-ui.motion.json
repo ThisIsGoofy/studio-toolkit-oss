@@ -1,0 +1,75 @@
+{
+  "schema": "tig.motion-spec/v0",
+  "name": "studio-ui",
+  "description": "Six common UI motions. Durations and easings are tokens, so one change retunes every motion that uses them.",
+  "tokens": {
+    "duration.instant": 0.08,
+    "duration.fast": 0.12,
+    "duration.base": 0.24,
+    "duration.slow": 0.4,
+    "duration.press": "duration.instant",
+    "delay.short": 0.04,
+    "stagger.list": 0.03,
+    "ease.out": {"style": "Quad", "direction": "Out"},
+    "ease.in": {"style": "Quad", "direction": "In"},
+    "ease.emphasis": {"style": "Back", "direction": "Out"},
+    "ease.standard": {"style": "Sine", "direction": "InOut"},
+    "size.press.shrink": {"by": {"udim2": [0, -4, 0, -4]}},
+    "size.press.restore": {"by": {"udim2": [0, 4, 0, 4]}},
+    "size.panel.closed": {"udim2": [0, 0, 0, 0]},
+    "size.panel.open": {"udim2": [0.5, 0, 0.4, 0]},
+    "position.toast.hidden": {"udim2": [0.5, 0, 1, 80]},
+    "position.toast.shown": {"udim2": [0.5, 0, 1, -24]},
+    "alpha.hidden": 1,
+    "alpha.shown": 0
+  },
+  "motions": {
+    "button.press": {
+      "description": "Shrinks the button by 4 px, then restores it (relative, so it works at any size).",
+      "steps": [
+        {"property": "Size", "to": "size.press.shrink", "duration": "duration.press", "ease": "ease.out"},
+        {"property": "Size", "to": "size.press.restore", "duration": "duration.fast", "ease": "ease.emphasis", "delay": "duration.press"}
+      ],
+      "tolerance": {"start_ms": 20, "end_ms": 20, "value_px": 1, "value_unit": 0.01, "stall_frames": 2}
+    },
+    "panel.open": {
+      "steps": [
+        {"property": "Size", "from": "size.panel.closed", "to": "size.panel.open", "duration": "duration.base", "ease": "ease.out", "delay": 0},
+        {"property": "BackgroundTransparency", "from": "alpha.hidden", "to": "alpha.shown", "duration": "duration.fast", "ease": "ease.out", "delay": "delay.short"},
+        {"property": "BackgroundTransparency", "from": "alpha.hidden", "to": "alpha.shown", "duration": "duration.fast", "ease": "ease.out", "delay": 0.1, "target": "children"}
+      ],
+      "stagger": {"children": "stagger.list"},
+      "tolerance": {"start_ms": 20, "end_ms": 20, "value_px": 1, "value_unit": 0.01}
+    },
+    "panel.close": {
+      "steps": [
+        {"property": "BackgroundTransparency", "to": "alpha.hidden", "duration": "duration.fast", "ease": "ease.in"},
+        {"property": "Size", "to": "size.panel.closed", "duration": "duration.fast", "ease": "ease.in", "delay": "delay.short"}
+      ],
+      "tolerance": {"start_ms": 20, "end_ms": 20, "value_px": 1, "value_unit": 0.01}
+    },
+    "toast.in": {
+      "steps": [
+        {"property": "Position", "from": "position.toast.hidden", "to": "position.toast.shown", "duration": "duration.base", "ease": "ease.emphasis"},
+        {"property": "BackgroundTransparency", "from": "alpha.hidden", "to": "alpha.shown", "duration": "duration.fast", "ease": "ease.out"}
+      ],
+      "tolerance": {"start_ms": 20, "end_ms": 20, "value_px": 1, "value_unit": 0.01}
+    },
+    "toast.out": {
+      "steps": [
+        {"property": "Position", "to": "position.toast.hidden", "duration": "duration.base", "ease": "ease.in"},
+        {"property": "BackgroundTransparency", "to": "alpha.hidden", "duration": "duration.base", "ease": "ease.in"}
+      ],
+      "tolerance": {"start_ms": 20, "end_ms": 20, "value_px": 1, "value_unit": 0.01}
+    },
+    "list.items_in": {
+      "description": "Fades and slides each item of a list in, one after another (LayoutOrder, then Name).",
+      "steps": [
+        {"property": "BackgroundTransparency", "from": "alpha.hidden", "to": "alpha.shown", "duration": "duration.base", "ease": "ease.standard", "target": "children"},
+        {"property": "Position", "to": {"by": {"udim2": [0, -12, 0, 0]}}, "duration": "duration.base", "ease": "ease.out", "target": "children"}
+      ],
+      "stagger": {"children": "stagger.list"},
+      "tolerance": {"start_ms": 20, "end_ms": 20, "value_px": 1, "value_unit": 0.01}
+    }
+  }
+}
