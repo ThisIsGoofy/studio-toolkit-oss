@@ -1,5 +1,5 @@
-# Cross-platform CI (Windows, macOS, Linux). Written in Phase 0; NOT YET RUN: the repository has not been
-# pushed (pushes need owner approval). Standard runners only; no secrets are used.
+# Cross-platform CI (Windows, macOS, Linux). Standard runners only; no secrets are used. Every test step runs
+# even when an earlier suite failed (`!cancelled()`), so one run shows every failure.
 name: ci
 on:
   push:
@@ -29,32 +29,42 @@ jobs:
       - name: Install test dependencies
         run: python -m pip install numpy pytest
       - name: media-core tests
+        if: ${{ !cancelled() }}
         working-directory: python/media-core
         run: python -m pytest -q
       - name: evidence tests
+        if: ${{ !cancelled() }}
         working-directory: python/evidence
         run: python -m pytest -q
       - name: tweentrace analyzer tests
+        if: ${{ !cancelled() }}
         working-directory: luau/tweentrace/analyzer
         run: python -m pytest -q
       - name: camera-lease parser tests
+        if: ${{ !cancelled() }}
         working-directory: luau/camera-lease/parser
         run: python -m pytest -q
       - name: agent-kb tests
+        if: ${{ !cancelled() }}
         working-directory: python/agent-kb
         run: python -m pytest -q
       - name: motion-specs tests
+        if: ${{ !cancelled() }}
         working-directory: python/motion-specs
         run: python -m pytest -q
       - name: asset-readiness tests
+        if: ${{ !cancelled() }}
         working-directory: python/asset-readiness
         run: python -m pytest -q
       - name: video-mcp tests
+        if: ${{ !cancelled() }}
         working-directory: python/video-mcp
         run: python -m pytest -q
       - name: skills tests
+        if: ${{ !cancelled() }}
         run: python -m pytest skills/tests -q
       - name: repository tools tests (scan_staged, check_provenance)
+        if: ${{ !cancelled() }}
         run: python -m pytest tools/tests -q
       # Opt-in network guard (docs/security/network-audit.md): reruns every suite with tools/tests/netguard.py,
       # which blocks and reports sockets to non-loopback hosts, DNS, filesystem calls on network paths and

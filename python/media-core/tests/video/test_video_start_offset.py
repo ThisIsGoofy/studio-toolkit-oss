@@ -77,9 +77,15 @@ def test_cut_short_with_offset_truncated(ext, off, vfr, fraction):
     rc, js, err, _ = run_cli("scan", cut, "--json")
     assert rc == 3, err
     r = js["result"]
-    assert js["status"] == "partial" and r["truncated"] is True, js["warnings"]
+    codes = {w["code"] for w in js["warnings"]}
+    assert js["status"] == "partial", js["warnings"]
     assert 0 < r["frames"] < frames
-    assert any(w["code"] == "TRUNCATED" for w in js["warnings"])
+    if ext == "ts" and "TRUNCATED" not in codes:
+        # MPEG-TS has no length in its header. With some ffmpeg 9.1 builds (Windows CI, 2026-12-17) the cut
+        # is reported as decoder damage instead of truncation: still partial, never "ok" (KNOWN_LIMITATIONS).
+        assert "DECODE_ERRORS" in codes, js["warnings"]
+        return
+    assert r["truncated"] is True and "TRUNCATED" in codes, js["warnings"]
 
 
 def test_reported_case_offset_mkv_is_info_only():

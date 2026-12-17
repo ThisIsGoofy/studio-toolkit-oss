@@ -151,3 +151,8 @@ here is production-ready.
   is rejected with `GLTF_JSON_DEPTH` ("JSON nesting too deep", exit 2), because the standard `json`
   decoder hits Python's recursion limit. Python 3.12 and later parse it and drop the deep values. Both
   are clean results; neither crashes.
+- Media Core: with some ffmpeg 9.1 builds (seen on Windows CI) an MPEG-TS file that was cut short is
+  reported as `DECODE_ERRORS` (status `partial`, exit 3) instead of `TRUNCATED`. It is never reported
+  as complete.
+- Media Core: peak memory of `av-offset` on macOS grew by about 11 MB between a 1-minute and a
+  10-minute file (CI); it does not grow with the length the way decoding the whole file would.

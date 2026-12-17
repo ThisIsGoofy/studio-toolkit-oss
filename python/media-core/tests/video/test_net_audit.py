@@ -49,7 +49,10 @@ def test_ffmpeg_itself_opens_playlist_entries_outside_the_folder(tmp_path, ffmpe
     r = subprocess.run([ffprobe, "-hide_banner", "-loglevel", "verbose", "-show_entries", "format=format_name",
                         "-of", "json", "-i", "file:" + str(pl)], capture_output=True, text=True, timeout=60)
     assert "hls" in json.loads(r.stdout)["format"]["format_name"]
-    assert f"Opening '{seg}' for reading" in r.stderr
+    # The log line differs by ffmpeg version: "Opening '<path>' for reading" (9.0 on Windows) or
+    # "HLS request for url 'file:<path>'" (8.0 on Linux, 9.1 on macOS; CI 2026-12-17). Both show the open.
+    assert (f"Opening '{seg}' for reading" in r.stderr or f"HLS request for url 'file:{seg}'" in r.stderr
+            or f"HLS request for url '{seg}'" in r.stderr), r.stderr[-1500:]
     pl2 = _playlist(tmp_path / "in", "web.m3u8", "http://127.0.0.1:9/seg.ts")  # loopback discard port
     t0 = time.perf_counter()
     r2 = subprocess.run([ffprobe, "-hide_banner", "-loglevel", "verbose", "-i", "file:" + str(pl2)],
