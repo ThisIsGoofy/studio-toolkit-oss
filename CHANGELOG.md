@@ -4,6 +4,14 @@ All notable changes are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are
 provisional, and every package still reports version `0.0.0` in its metadata.
 
+## Unreleased
+
+### Security
+- `tools/scan_staged.py` no longer prints any part of a detected secret (it printed up to 80
+  characters of the matching line, or the first 12 characters of a joined literal). Findings now
+  give the file, line and kind only. Found by CodeQL ("clear-text logging of sensitive
+  information") after the repository was made public.
+
 ## 0.1.0-beta - 2026-12-17 (first public beta)
 
 The first published version. Everything below was written between the foundation and this beta

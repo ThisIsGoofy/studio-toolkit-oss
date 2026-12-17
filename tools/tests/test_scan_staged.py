@@ -60,6 +60,7 @@ def test_scans_staged_blob_not_working_tree(repo: Path):
     rc, out = _scan(repo)
     assert rc == 1, out
     assert "secret:github-token: a.py:1" in out
+    assert GH not in out and GH[4:16] not in out, out  # the value itself is never printed
 
 
 def test_staged_file_deleted_from_working_tree_is_still_scanned(repo: Path):
@@ -113,6 +114,7 @@ def test_widened_patterns(repo: Path, line: str, kind: str):
     _git(repo, "add", "w.py")
     rc, out = _scan(repo)
     assert rc == 1 and f"{kind}: w.py:1" in out, out
+    assert FAKE not in out and FAKE[:8] not in out, out
 
 
 def test_split_literal_token_is_joined(repo: Path):
@@ -120,6 +122,7 @@ def test_split_literal_token_is_joined(repo: Path):
     _git(repo, "add", "s.py")
     rc, out = _scan(repo)
     assert rc == 1 and "joined-literal secret:github-token" in out, out
+    assert GH[:12] not in out, out
 
 
 @pytest.mark.parametrize("line", [

@@ -161,7 +161,7 @@ def scan_text(f: str, text: str, deny: list[re.Pattern], local_modules: set[str]
             for name, rx in _SECRET_RX.items():
                 if not is_self and ("secret", name) not in seen and rx.search(cand):
                     seen.add(("secret", name))
-                    findings.append((f, i, how + "secret:" + name, line.strip()[:80]))
+                    findings.append((f, i, how + "secret:" + name, "value not shown"))  # never echo a secret into logs
             if not is_self and "private-path" not in seen:
                 m = _PRIVATE_RX.search(cand)
                 if m:
@@ -188,7 +188,7 @@ def scan_text(f: str, text: str, deny: list[re.Pattern], local_modules: set[str]
             m = rx.search(joined)
             if m:
                 line_no = joined.count("\n", 0, m.start()) + 1
-                findings.append((f, line_no, "joined-literal secret:" + name, m.group(0)[:12] + "..."))
+                findings.append((f, line_no, "joined-literal secret:" + name, "value not shown"))
     return findings
 
 
