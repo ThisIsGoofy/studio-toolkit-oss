@@ -25,7 +25,7 @@ Every source file under `python/`, `luau/`, `schemas/`, `tools/`, `specs/`, `doc
 | `python/media-core/tests/common/**` | NEW (measurement harness) | Lead | Directive 002 §8 | pending | 2026-12-16 |
 | `tools/scan_staged.py` | NEW | Lead | Directive 002 §10 | pending | 2026-12-16 |
 | `tools/check_provenance.py` | NEW | Lead | Directive 002 §4 | pending | 2026-12-16 |
-| `.github/workflows/ci.yml` | NEW (not yet run) | Lead | Directive 002 §5 | pending | 2026-12-16 |
+| `.github/workflows/ci.yml` | NEW (run on GitHub Actions since 0.1.0-beta) | Lead | Directive 002 §5 | pending | 2026-12-16 |
 | `docs/ROADMAP.md` | NEW | Lead | Directive 002 | pending | 2026-12-16 |
 | `python/media-core/src/media_core/video/**` | NEW | Claude subagent, Stream A (procedural isolation only) | specs/media-core-video.md, ffmpeg/numpy/PNG public docs | Lead: tests rerun + similarity scan; Codex cross-review PENDING | 2026-12-16 |
 | `python/media-core/tests/video/**` | NEW | Claude subagent, Stream A | specs/media-core-video.md | Lead: tests rerun + similarity scan; Codex cross-review PENDING | 2026-12-16 |

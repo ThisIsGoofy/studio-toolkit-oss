@@ -39,7 +39,7 @@ Standard-library only: evidence, agent-kb, video-mcp (its media child needs nump
 | Roblox Studio | 0.751 | attended Studio kits only | proprietary (Roblox Corporation terms) | Not bundled; the toolkit never modifies existing games |
 | uv (optional installer) | 0.13.7 | the real install test | Apache-2.0 OR MIT | Optional; pip works too |
 
-## CI (authored, never run)
+## CI (GitHub Actions)
 
 `.github/workflows/ci.yml` uses `actions/checkout@v4` and `actions/setup-python@v5`, **pinned by
 tag only** (not by commit SHA), and installs ffmpeg with `apt-get`, `brew` or `choco`, and

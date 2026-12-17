@@ -15,7 +15,7 @@ product. The Codex cross-provider review is pending for every component.
   path safety, resource bounds) and additive clarifications v0.1 and v0.2.
 - Added engineering standards, the independent-implementation procedure (procedural isolation
   only; `docs/CLEAN_ROOM.md`), the dependency audit, `PROVENANCE.md`,
-  behavioural specs for every product, and a cross-platform CI workflow (authored, never run).
+  behavioural specs for every product, and a cross-platform CI workflow (authored then; first run for 0.1.0-beta).
 - Added `tools/scan_staged.py` (secret, private-path and import scan) and
   `tools/check_provenance.py`.
 - Added `tig.py`, a no-install launcher: `python tig.py <tool> ...` runs any of the seven Python

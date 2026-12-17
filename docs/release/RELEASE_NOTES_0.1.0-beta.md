@@ -68,7 +68,9 @@ Plus `tig.py` (run any Python tool with no install), offline demos, and the rele
   followed, ffmpeg playlist inputs, command-line UNC paths, lazy git fetch) fixed with regression
   tests; every suite then ran under a network guard with 0 network attempts. Remaining limitations
   are in [KNOWN_LIMITATIONS](KNOWN_LIMITATIONS.md).
-- **Not run:** macOS, Linux, CI (the workflow exists but has never run), the Studio device emulator, any physical phone, a real local model
+- **CI:** GitHub Actions, Windows, Python 3.12.10 and 3.13.17, ffmpeg 9.1.0: 1,676 passed, 36 skipped, 2 deselected, 0 failed per job (no Lune on the runners).
+- **Not supported yet:** macOS, Linux (CI found failures; see KNOWN_LIMITATIONS).
+- **Not run:** the Studio device emulator, any physical phone, a real local model
   for `describe_frames`.
 - **Reviews:** Claude-only interim and security reviews; every reproduced defect fixed with a
   regression test. **Codex cross-provider review: PENDING for every component**

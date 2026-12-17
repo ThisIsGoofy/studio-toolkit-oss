@@ -170,7 +170,8 @@ passed and 9 skipped; Lune 197 passed and 1 skipped. Per suite:
 - Motion Specs check kit: **6 / 6** after a chained-step fix found by the first run.
 - Asset Readiness import experiments: prepared, **not run**.
 
-**Not run:** CI (the workflow exists but has never run), macOS, Linux, the Studio device emulator,
+**CI:** GitHub Actions, Windows, Python 3.12.10 and 3.13.17, ffmpeg 9.1.0: 1,676 passed, 36 skipped, 2 deselected, 0 failed per job (no Lune on the runners). **Not supported yet:** macOS, Linux (CI found failures; see known limitations).
+**Not run:** the Studio device emulator,
 any phone, a real model for `describe_frames`. **Reviews:** Claude-only; Codex cross-provider
 review PENDING (backlog kept privately until the reviews are done). A PASS is a measurement against stated
 criteria on one machine, not a guarantee on other devices.

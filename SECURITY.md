@@ -95,7 +95,7 @@ reproduced and fixed with regression tests:
   `GIT_NO_LAZY_FETCH=1` in the repository tools and evidence.
 
 After the fixes every suite ran under a network guard (`-p netguard`) with 0 network attempts. The
-guard is an opt-in CI step (never run, nothing pushed).
+guard is an opt-in CI step (manual dispatch).
 
 **Remaining limitations:** a link swapped in between the walk and `realpath` is followed once,
 which can cause one SMB connection attempt (video-mcp still refuses the opened file); no real UNC symlink could be created on the test machine

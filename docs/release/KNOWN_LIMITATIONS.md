@@ -15,8 +15,8 @@ here is production-ready.
 - **Integrity is not verification.** Evidence hashes prove which bytes were recorded, not that a
   claim is true; records are not signed; Roblox kit logs are unauthenticated
   ([SECURITY.md](../../SECURITY.md#artifact-integrity-vs-claim-verification)).
-- **Tested on one Windows 11 machine only.** macOS and Linux are untested; the CI workflow has never
-  run (nothing has been pushed). See [COMPATIBILITY.md](COMPATIBILITY.md).
+- **Windows only.** Tested on one Windows 11 machine and on GitHub's Windows runners (CI). macOS and
+  Linux are not supported yet: CI found failures there (listed at the end of this page). See [COMPATIBILITY.md](COMPATIBILITY.md).
 - **No offline install.** `python tig.py <tool>` installs nothing but needs Python, numpy and the
   external tools already present; `pip install` needs the network for the build backend.
 - **Desktop Studio only.** Emulator and physical-phone passes have not been run for any Roblox kit;

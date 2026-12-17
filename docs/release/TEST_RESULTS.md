@@ -46,10 +46,11 @@ guard plugin (`tools/tests/netguard.py`) loaded. No test was skipped for a missi
   1 skipped**.
 - An earlier readiness summary stated 1,702 Python tests; it left out the motion-specs kit suite and
   is superseded by this page.
-- **CI:** `.github/workflows/ci.yml` exists but has **never run** (the repository was never pushed
-  with it). There is no CI badge and no CI result.
-- **Not tested:** macOS, Linux, Python versions other than 3.12, ffmpeg and Lune versions other
-  than those above.
+- **CI:** GitHub Actions, Windows, Python 3.12.10 and 3.13.17, ffmpeg 9.1.0: 1,676 passed, 36 skipped, 2 deselected, 0 failed per job (no Lune on the runners). Skips are the Lune suites' Python wrappers and tests that need a tool the runner lacks;
+  the 2 deselected tests run the media-qc skill example, which timed out on hosted runners (KNOWN_LIMITATIONS).
+  Ubuntu and macOS run only on manual dispatch and are not supported yet.
+- **Not tested:** Python versions other than 3.12 and 3.13, ffmpeg versions other than 9.0.2 (local) and
+  9.1.0 (CI), Lune versions other than the one above. macOS and Linux: not supported yet.
 
 ## Commands
 

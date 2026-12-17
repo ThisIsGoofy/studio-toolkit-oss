@@ -10,7 +10,7 @@ All 10 product areas are retained. Names are provisional. Competitors existing i
   - CLI;
   - path safety;
   - resource bounds.
-- Standards, the independent-implementation procedure (procedural isolation only), dependency policy, provenance check, staged-file scan, and a cross-platform CI workflow (authored, not run until a push is approved).
+- Standards, the independent-implementation procedure (procedural isolation only), dependency policy, provenance check, staged-file scan, and a cross-platform CI workflow (running on GitHub Actions since 0.1.0-beta, Windows).
 
 ## Phases 1–3: implemented locally (2026-12-16)
 All ten areas have a local implementation on `dev/integration`, each written by a fresh Claude subagent from its spec (procedural isolation only; the owner authorized Claude for Stream B because Codex was at its usage limit). Each was reviewed by a separate Claude agent; the Lead re-reproduced every major defect before and after the fix. Status per component: the product pages in `docs/products/` and `docs/release/KNOWN_LIMITATIONS.md`.
